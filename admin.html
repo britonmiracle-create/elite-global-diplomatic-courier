@@ -41,7 +41,72 @@
       cursor: pointer;
     }
     #message { color: #b3261e; }
-    #dashboard { display: none; }
+    #dashboard { display: none; }#receiptCreator {
+  display: none;
+  background: #ffffff;
+  color: #172b4d;
+  padding: 24px;
+  margin-top: 25px;
+  font-family: Arial, sans-serif;
+  border-top: 6px solid #c9a13b;
+}
+
+#receiptCreator h2 {
+  color: #102b60;
+  text-align: center;
+  letter-spacing: 2px;
+}
+
+#receiptCreator h3 {
+  color: #102b60;
+  text-align: center;
+  border-bottom: 2px solid #c9a13b;
+  padding-bottom: 12px;
+}
+
+#receiptCreator h4 {
+  color: #102b60;
+  border-bottom: 1px solid #c9a13b;
+  padding-bottom: 7px;
+  margin-top: 22px;
+}
+
+.receipt-header {
+  text-align: center;
+  padding: 15px 0;
+  border-bottom: 1px solid #c9a13b;
+  overflow-wrap: anywhere;
+}
+
+.receipt-header a {
+  color: #102b60;
+  font-size: 13px;
+}
+
+.receipt-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 25px;
+}
+
+#receiptCreator input {
+  width: 100%;
+  padding: 10px;
+  margin: 6px 0;
+  border: none;
+  border-bottom: 1px solid #c9a13b;
+  border-radius: 0;
+  box-sizing: border-box;
+  background: transparent;
+  color: #172b4d;
+}
+
+@media (max-width: 600px) {
+  .receipt-columns {
+    grid-template-columns: 1fr;
+    gap: 5px;
+  }
+}
   </style>
 </head>
 <body>
@@ -58,7 +123,70 @@
 
     <section id="dashboard">
       <h3>Welcome, Administrator!</h3>
-      <p>You are signed in.</p>
+      <p>You are signed in.</p><div id="receiptCreator" style="display:block;">
+  <h2>ELITE GLOBAL COURIER</h2>
+
+  <div class="receipt-header">
+    <img src="logo.png" alt="Elite Global Courier Logo"
+         style="width:160px; max-width:100%;">
+    <p>Track your shipment:</p>
+    <a href="https://britonmiracle-create.github.io/elite-global-diplomatic-courier/">
+      https://britonmiracle-create.github.io/elite-global-diplomatic-courier/
+    </a>
+  </div>
+
+  <h3>Shipment Receipt</h3>
+
+  <h4>Receipt Information</h4>
+  <input id="receiptNumber" placeholder="Receipt Number">
+  <input id="trackingNumber" placeholder="Tracking Number">
+  <input id="receiptDate" type="date">
+  <input id="shipmentDate" type="date">
+  <input id="deliveryDate" type="date">
+
+  <div class="receipt-columns">
+    <div>
+      <h4>Recipient Information</h4>
+      <input placeholder="Recipient Full Name">
+      <input placeholder="Recipient Full Address">
+      <input placeholder="Recipient Phone Number">
+
+      <h4>Payment Information</h4>
+      <input placeholder="Delivery Charges">
+      <input placeholder="Other Applicable Fees">
+      <input placeholder="Total Amount Paid">
+      <input placeholder="Payment Status">
+    </div>
+
+    <div>
+      <h4>Sender Information</h4>
+      <input placeholder="Sender Full Name">
+      <input placeholder="Sender Full Address">
+      <input placeholder="Sender Phone Number">
+
+      <h4>Package Information</h4>
+      <input placeholder="Package Description">
+      <input placeholder="Weight">
+      <input placeholder="Destination">
+      <input placeholder="Shipment Status">
+    </div>
+  </div>
+
+  <h4>Authorization</h4>
+  <p>Sender's Signature: ____________________</p>
+  <p>Authorized Company Representative's Signature: ____________________</p>
+
+  <p>
+    Any customs duties or clearance fees assessed by the relevant
+    authorities, if applicable, must be settled by the recipient
+    before delivery.
+  </p>
+
+  <p>Thank you for choosing Elite Global Courier.</p>
+  <button type="button" onclick="window.print()">
+  Print / Save Receipt as PDF
+</button>
+</div>
       <button id="logoutBtn">Sign Out</button>
     </section>
   </div>
@@ -80,7 +208,7 @@
       loginSection.style.display = "none";
       dashboard.style.display = "block";
     }
-
+document.getElementById("receiptCreator").style.display = "block";
     function showLogin() {
       loginSection.style.display = "block";
       dashboard.style.display = "none";
