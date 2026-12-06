@@ -4,6 +4,7 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Elite Global Courier | Admin</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
@@ -60,12 +61,20 @@ button {
 
 button:hover { background: #e4bd57; }
 
+button:disabled {
+  opacity: .6;
+  cursor: wait;
+}
+
 .blue-button {
   background: #102b60;
   color: white;
 }
 
-#message { color: #b3261e; }
+#message {
+  color: #b3261e;
+  overflow-wrap: anywhere;
+}
 
 #dashboard { display: none; }
 
@@ -80,9 +89,7 @@ button:hover { background: #e4bd57; }
   gap: 25px;
 }
 
-.form-section {
-  margin-top: 20px;
-}
+.form-section { margin-top: 20px; }
 
 #receiptPreview {
   display: none;
@@ -235,8 +242,16 @@ button:hover { background: #e4bd57; }
     margin: 0;
   }
 
-  .login-box, #dashboard, .no-print {
+  #loginBox, .no-print {
     display: none !important;
+  }
+
+  #dashboard {
+    display: block !important;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border-radius: 0;
   }
 
   #receiptPreview {
@@ -274,6 +289,7 @@ button:hover { background: #e4bd57; }
 </div>
 
 <div class="admin-box" id="dashboard">
+
   <div class="admin-heading">
     <h2>ELITE GLOBAL COURIER</h2>
     <p>Administrator Dashboard</p>
@@ -285,6 +301,7 @@ button:hover { background: #e4bd57; }
   <div class="no-print">
 
     <div class="form-columns">
+
       <div class="form-section">
         <h4>Receipt Information</h4>
 
@@ -316,9 +333,11 @@ button:hover { background: #e4bd57; }
         <label>Phone Number</label>
         <input id="senderPhone" placeholder="Sender phone number">
       </div>
+
     </div>
 
     <div class="form-columns">
+
       <div class="form-section">
         <h4>Recipient Information</h4>
 
@@ -354,6 +373,7 @@ button:hover { background: #e4bd57; }
           <option>Delivered</option>
         </select>
       </div>
+
     </div>
 
     <div class="form-section">
@@ -392,9 +412,11 @@ button:hover { background: #e4bd57; }
     </button>
 
     <button id="logoutBtn">Sign Out</button>
+
   </div>
 
   <div id="receiptPreview">
+
     <div class="receipt">
 
       <div class="receipt-logo">
@@ -402,7 +424,9 @@ button:hover { background: #e4bd57; }
              onerror="this.style.display='none'">
 
         <div class="company-name">ELITE GLOBAL COURIER</div>
+
         <p class="tracking-link">Track your shipment:</p>
+
         <a class="tracking-link"
            href="https://britonmiracle-create.github.io/elite-global-diplomatic-courier/">
           https://britonmiracle-create.github.io/elite-global-diplomatic-courier/
@@ -422,6 +446,7 @@ button:hover { background: #e4bd57; }
       <div class="receipt-columns">
 
         <div>
+
           <div class="receipt-section">
             <h4>RECIPIENT INFORMATION</h4>
             <p><b>Full Name:</b> <span id="p_recipientName"></span></p>
@@ -436,9 +461,11 @@ button:hover { background: #e4bd57; }
             <p class="receipt-total">Total Amount Paid: <span id="p_totalPaid"></span></p>
             <p><b>Payment Status:</b> <span id="p_paymentStatus"></span></p>
           </div>
+
         </div>
 
         <div>
+
           <div class="receipt-section">
             <h4>SENDER INFORMATION</h4>
             <p><b>Full Name:</b> <span id="p_senderName"></span></p>
@@ -453,6 +480,7 @@ button:hover { background: #e4bd57; }
             <p><b>Destination:</b> <span id="p_destination"></span></p>
             <p><b>Shipment Status:</b> <span id="p_shipmentStatus"></span></p>
           </div>
+
         </div>
 
       </div>
@@ -461,6 +489,7 @@ button:hover { background: #e4bd57; }
         <h4>AUTHORIZATION</h4>
 
         <div class="signature-row">
+
           <div class="signature-line">
             Sender's Signature<br>
             <b id="p_senderSignature"></b>
@@ -470,6 +499,7 @@ button:hover { background: #e4bd57; }
             Authorized Company Representative's Signature<br>
             <b id="p_companySignature"></b>
           </div>
+
         </div>
       </div>
 
@@ -489,12 +519,17 @@ button:hover { background: #e4bd57; }
       <button onclick="window.print()">Print / Save as PDF</button>
       <button class="blue-button" onclick="editReceipt()">Edit Receipt</button>
     </div>
+
   </div>
+
 </div>
 
 <script>
-const SUPABASE_URL = "https://wsuypphdvupcmqgduely.supabase.co";
-const SUPABASE_KEY = "sb_publishable_rkvP6lk0jgxgvkxcXQh1Fw_L6EMkfmu";
+const SUPABASE_URL =
+  "https://wsuypphdvupcmqgduely.supabase.co";
+
+const SUPABASE_KEY =
+  "sb_publishable_rkvP6lk0jgxgvkxcXQh1Fw_L6EMkfmu";
 
 const client = window.supabase.createClient(
   SUPABASE_URL,
@@ -504,6 +539,7 @@ const client = window.supabase.createClient(
 const loginBox = document.getElementById("loginBox");
 const dashboard = document.getElementById("dashboard");
 const message = document.getElementById("message");
+const loginBtn = document.getElementById("loginBtn");
 
 function showLogin() {
   loginBox.style.display = "block";
@@ -514,43 +550,68 @@ function showDashboard() {
   loginBox.style.display = "none";
   dashboard.style.display = "block";
 }
-document.getElementById("receiptCreator").style.display = "block";
-document.getElementById("loginBtn").onclick = async function() {
+
+loginBtn.onclick = async function() {
   message.textContent = "Signing in...";
+  loginBtn.disabled = true;
 
   const email = document.getElementById("email").value.trim();
   const password = document.getElementById("password").value;
 
-  const { error } = await client.auth.signInWithPassword({
-    email,
-    password
-  });
+  if (!email || !password) {
+    message.textContent = "Enter your email and password.";
+    loginBtn.disabled = false;
+    return;
+  }
+
+  try {
+    const { error } = await client.auth.signInWithPassword({
+      email,
+      password
+    });
+
+    if (error) {
+      message.textContent = error.message;
+    } else {
+      message.textContent = "";
+      showDashboard();
+    }
+  } catch (error) {
+    message.textContent = "Unable to sign in. Please try again.";
+  }
+
+  loginBtn.disabled = false;
+};
+
+document.getElementById("logoutBtn").onclick = async function() {
+  const { error } = await client.auth.signOut();
 
   if (error) {
     message.textContent = error.message;
   } else {
-    message.textContent = "";
-    showDashboard();
+    showLogin();
   }
 };
 
-document.getElementById("logoutBtn").onclick = async function() {
-  await client.auth.signOut();
-  showLogin();
-};
-
-client.auth.getSession().then(({ data, error }) => {
-  if (!error && data.session) showDashboard();
-  else showLogin();
+client.auth.onAuthStateChange((_event, session) => {
+  if (session) {
+    showDashboard();
+  } else {
+    showLogin();
+  }
 });
 
-client.auth.onAuthStateChange((_event, session) => {
-  if (session) showDashboard();
-  else showLogin();
+client.auth.getSession().then(({ data, error }) => {
+  if (!error && data.session) {
+    showDashboard();
+  } else {
+    showLogin();
+  }
 });
 
 function getValue(id) {
-  return document.getElementById(id).value.trim() || "Not provided";
+  const element = document.getElementById(id);
+  return element.value.trim() || "Not provided";
 }
 
 function setPreview(id, value) {
@@ -558,6 +619,7 @@ function setPreview(id, value) {
 }
 
 document.getElementById("generateBtn").onclick = function() {
+
   const fields = [
     "receiptNumber",
     "trackingNumber",
@@ -595,6 +657,7 @@ document.getElementById("generateBtn").onclick = function() {
 
 function editReceipt() {
   document.getElementById("receiptPreview").style.display = "none";
+
   document.getElementById("dashboard").scrollIntoView({
     behavior: "smooth"
   });
