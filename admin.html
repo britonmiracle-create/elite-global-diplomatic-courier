@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Elite Global Courier | Admin Login</title>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #08172e;
+      color: white;
+      min-height: 100vh;
+      display: grid;
+      place-items: center;
+    }
+    .box {
+      background: white;
+      color: #14233b;
+      padding: 30px;
+      border-radius: 14px;
+      width: 85%;
+      max-width: 380px;
+      box-sizing: border-box;
+    }
+    h2 { text-align: center; }
+    input, button {
+      width: 100%;
+      padding: 13px;
+      margin: 10px 0;
+      box-sizing: border-box;
+      border-radius: 6px;
+    }
+    input { border: 1px solid #bbb; }
+    button {
+      background: #c49a42;
+      color: white;
+      border: 0;
+      font-weight: bold;
+      cursor: pointer;
+    }
+    #message { color: #b3261e; }
+    #dashboard { display: none; }
+  </style>
+</head>
+<body>
+  <div class="box">
+    <h2>ELITE GLOBAL COURIER</h2>
+    <p style="text-align:center">Administrator Login</p>
+
+    <section id="login">
+      <input id="email" type="email" placeholder="Admin email">
+      <input id="password" type="password" placeholder="Password">
+      <button id="loginBtn">Sign In</button>
+      <p id="message"></p>
+    </section>
+
+    <section id="dashboard">
+      <h3>Welcome, Administrator!</h3>
+      <p>You are signed in.</p>
+      <button id="logoutBtn">Sign Out</button>
+    </section>
+  </div>
+
+  <script>
+    const SUPABASE_URL = "https://wsuypphdvupcmqgduely.supabase.co";
+    const SUPABASE_KEY = "sb_publishable_rkvP6lk0jgxgvkxcXQh1Fw_L6EMkfmu";
+
+    const client = window.supabase.createClient(
+      SUPABASE_URL,
+      SUPABASE_KEY
+    );
+
+    const loginSection = document.getElementById("login");
+    const dashboard = document.getElementById("dashboard");
+    const message = document.getElementById("message");
+
+    function showDashboard() {
+      loginSection.style.display = "none";
+      dashboard.style.display = "block";
+    }
+
+    function showLogin() {
+      loginSection.style.display = "block";
+      dashboard.style.display = "none";
+    }
+
+    document.getElementById("loginBtn").onclick = async () => {
+      message.textContent = "Signing in...";
+
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      const { error } = await client.auth.signInWithPassword({
+        email,
+        password
+      });
+
+      if (error) {
+        message.textContent = error.message;
+      } else {
+        message.textContent = "";
+        showDashboard();
+      }
+    };
+
+    document.getElementById("logoutBtn").onclick = async () => {
+      await client.auth.signOut();
+      showLogin();
+    };
+
+    client.auth.getSession().then(({ data }) => {
+      if (data.session) showDashboard();
+      else showLogin();
+    });
+
+    client.auth.onAuthStateChange((_event, session) => {
+      if (session) showDashboard();
+      else showLogin();
+    });
+  </script>
+</body>
+</html>
