@@ -2,667 +2,489 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Elite Global Courier | Admin</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite Global Courier | Admin Dashboard</title>
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 
 <style>
-* { box-sizing: border-box; }
-
-body {
-  margin: 0;
-  padding: 20px;
-  background: #08172e;
-  font-family: Arial, sans-serif;
-  color: #172b4d;
+*{box-sizing:border-box}
+body{margin:0;padding:15px;background:#08172e;font-family:Arial,sans-serif;color:#172b4d}
+.panel{max-width:950px;margin:20px auto;background:white;padding:22px;border-radius:10px}
+h1,h2,h3,h4{color:#102b60}
+header{text-align:center;border-bottom:3px solid #c9a13b;padding-bottom:15px}
+input,textarea,select{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #c9a13b;border-radius:5px;font-size:15px}
+textarea{min-height:65px}
+button{background:#c9a13b;color:#102b60;border:0;border-radius:5px;padding:13px 17px;font-weight:bold;margin:5px 3px;cursor:pointer}
+.blue{background:#102b60;color:white}
+.danger{background:#a52b2b;color:white}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.section{margin-top:20px}
+#dashboard,#receipt{display:none}
+#message{color:#b3261e;overflow-wrap:anywhere}
+#saved{overflow-x:auto}
+table{border-collapse:collapse;width:100%;font-size:13px}
+th,td{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+th{background:#102b60;color:white}
+.receipt{border-top:7px solid #102b60;padding:22px;background:white}
+.receipt-head{text-align:center;border-bottom:2px solid #c9a13b;padding-bottom:15px}
+.receipt-head h2{letter-spacing:2px}
+.receipt-grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}
+.receipt-grid h4{border-bottom:1px solid #c9a13b;padding-bottom:7px}
+.receipt p{font-size:13px;line-height:1.7;overflow-wrap:anywhere}
+.total{font-size:17px!important;font-weight:bold;color:#102b60}
+.signatures{display:grid;grid-template-columns:1fr 1fr;gap:20px;margin-top:35px}
+.signature{border-top:1px solid #333;padding-top:8px;font-size:12px}
+.footer{text-align:center;border-top:1px solid #c9a13b;padding-top:20px;margin-top:25px;font-weight:bold}
+@media(max-width:600px){
+.columns,.receipt-grid{grid-template-columns:1fr}
+.panel{padding:14px}
 }
-
-.login-box, .admin-box {
-  max-width: 950px;
-  margin: 25px auto;
-  background: white;
-  padding: 24px;
-  border-radius: 10px;
-}
-
-.login-box {
-  max-width: 400px;
-  margin-top: 80px;
-}
-
-h1, h2, h3, h4 { color: #102b60; }
-
-.login-box h2, .admin-heading {
-  text-align: center;
-}
-
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  margin: 7px 0 15px;
-  border: 1px solid #c9a13b;
-  border-radius: 5px;
-  font-size: 15px;
-}
-
-textarea { min-height: 65px; }
-
-button {
-  background: #c9a13b;
-  color: #102b60;
-  border: none;
-  border-radius: 5px;
-  padding: 13px 18px;
-  font-weight: bold;
-  cursor: pointer;
-  margin: 6px 4px 6px 0;
-}
-
-button:hover { background: #e4bd57; }
-
-button:disabled {
-  opacity: .6;
-  cursor: wait;
-}
-
-.blue-button {
-  background: #102b60;
-  color: white;
-}
-
-#message {
-  color: #b3261e;
-  overflow-wrap: anywhere;
-}
-
-#dashboard { display: none; }
-
-.admin-heading {
-  border-bottom: 3px solid #c9a13b;
-  padding-bottom: 15px;
-}
-
-.form-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-}
-
-.form-section { margin-top: 20px; }
-
-#receiptPreview {
-  display: none;
-  margin-top: 35px;
-}
-
-.receipt {
-  background: white;
-  color: #172b4d;
-  padding: 28px;
-  border-top: 7px solid #102b60;
-  font-family: Arial, sans-serif;
-}
-
-.receipt-logo {
-  text-align: center;
-  padding-bottom: 15px;
-  border-bottom: 2px solid #c9a13b;
-}
-
-.receipt-logo img {
-  width: 155px;
-  max-width: 80%;
-  height: auto;
-  object-fit: contain;
-}
-
-.company-name {
-  color: #102b60;
-  font-size: 23px;
-  font-weight: bold;
-  letter-spacing: 2px;
-  margin: 8px 0;
-}
-
-.tracking-link {
-  font-size: 12px;
-  overflow-wrap: anywhere;
-  color: #102b60;
-}
-
-.receipt-title {
-  text-align: center;
-  color: #102b60;
-  margin: 24px 0;
-  letter-spacing: 2px;
-}
-
-.receipt-dates {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 12px;
-  padding-bottom: 15px;
-  border-bottom: 1px solid #c9a13b;
-}
-
-.receipt-dates p {
-  font-size: 12px;
-  line-height: 1.6;
-}
-
-.receipt-columns {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 30px;
-}
-
-.receipt-section {
-  margin-top: 20px;
-  min-width: 0;
-}
-
-.receipt-section h4 {
-  color: #102b60;
-  border-bottom: 1px solid #c9a13b;
-  padding-bottom: 8px;
-  letter-spacing: 1px;
-}
-
-.receipt-section p {
-  font-size: 13px;
-  line-height: 1.7;
-  overflow-wrap: anywhere;
-}
-
-.receipt-total {
-  font-size: 17px !important;
-  font-weight: bold;
-  color: #102b60;
-  border-top: 1px solid #c9a13b;
-  padding-top: 10px;
-}
-
-.authorization {
-  text-align: center;
-  margin-top: 35px;
-  border-top: 1px solid #c9a13b;
-  padding-top: 15px;
-}
-
-.signature-row {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 25px;
-  margin-top: 30px;
-  font-size: 12px;
-}
-
-.signature-line {
-  border-top: 1px solid #172b4d;
-  padding-top: 8px;
-}
-
-.customs-note {
-  text-align: center;
-  font-size: 12px;
-  line-height: 1.7;
-  margin-top: 25px;
-  border-top: 1px solid #c9a13b;
-  padding-top: 15px;
-}
-
-.receipt-footer {
-  text-align: center;
-  color: #102b60;
-  font-weight: bold;
-  margin-top: 25px;
-}
-
-@media(max-width: 650px) {
-  .form-columns, .receipt-columns {
-    grid-template-columns: 1fr;
-    gap: 5px;
-  }
-
-  .receipt-dates {
-    grid-template-columns: 1fr;
-    gap: 0;
-  }
-
-  .receipt { padding: 17px; }
-  body { padding: 8px; }
-  .login-box, .admin-box { padding: 17px; }
-}
-
-@media print {
-  body {
-    background: white;
-    padding: 0;
-    margin: 0;
-  }
-
-  #loginBox, .no-print {
-    display: none !important;
-  }
-
-  #dashboard {
-    display: block !important;
-    max-width: none;
-    margin: 0;
-    padding: 0;
-    border-radius: 0;
-  }
-
-  #receiptPreview {
-    display: block !important;
-    margin: 0;
-  }
-
-  .receipt {
-    border-top: 5px solid #102b60;
-    padding: 15px;
-  }
-
-  @page {
-    size: A4;
-    margin: 12mm;
-  }
+@media print{
+body{background:white;padding:0}
+.no-print,#login{display:none!important}
+#dashboard{display:block!important;margin:0;padding:0}
+#receipt{display:block!important}
+.receipt{border-top:5px solid #102b60}
+@page{size:A4;margin:12mm}
 }
 </style>
 </head>
-
 <body>
 
-<div class="login-box" id="loginBox">
-  <h2>ELITE GLOBAL COURIER</h2>
-  <p style="text-align:center">Administrator Login</p>
-
-  <label>Admin Email</label>
-  <input id="email" type="email" placeholder="Enter admin email">
-
-  <label>Password</label>
-  <input id="password" type="password" placeholder="Enter password">
-
-  <button id="loginBtn" style="width:100%">Sign In</button>
-  <p id="message"></p>
+<div class="panel" id="login">
+<header>
+<h2>ELITE GLOBAL COURIER</h2>
+<p>Administrator Login</p>
+</header>
+<label>Email</label>
+<input id="email" type="email" placeholder="Administrator email">
+<label>Password</label>
+<input id="password" type="password" placeholder="Password">
+<button id="loginBtn" style="width:100%">Sign In</button>
+<p id="message"></p>
 </div>
 
-<div class="admin-box" id="dashboard">
-
-  <div class="admin-heading">
-    <h2>ELITE GLOBAL COURIER</h2>
-    <p>Administrator Dashboard</p>
-  </div>
-
-  <h3>Create Shipment Receipt</h3>
-  <p>Enter the correct shipment and payment information below.</p>
-
-  <div class="no-print">
-
-    <div class="form-columns">
-
-      <div class="form-section">
-        <h4>Receipt Information</h4>
-
-        <label>Receipt Number</label>
-        <input id="receiptNumber" placeholder="Receipt number">
-
-        <label>Tracking Number</label>
-        <input id="trackingNumber" placeholder="Tracking number">
-
-        <label>Date of Receipt</label>
-        <input id="receiptDate" type="date">
-
-        <label>Shipment Date</label>
-        <input id="shipmentDate" type="date">
-
-        <label>Expected Delivery Date</label>
-        <input id="deliveryDate" type="date">
-      </div>
-
-      <div class="form-section">
-        <h4>Sender Information</h4>
-
-        <label>Full Name</label>
-        <input id="senderName" placeholder="Sender full name">
-
-        <label>Full Address</label>
-        <textarea id="senderAddress" placeholder="Sender full address"></textarea>
-
-        <label>Phone Number</label>
-        <input id="senderPhone" placeholder="Sender phone number">
-      </div>
-
-    </div>
-
-    <div class="form-columns">
-
-      <div class="form-section">
-        <h4>Recipient Information</h4>
-
-        <label>Full Name</label>
-        <input id="recipientName" placeholder="Recipient full name">
-
-        <label>Full Address</label>
-        <textarea id="recipientAddress" placeholder="Recipient full address"></textarea>
-
-        <label>Phone Number</label>
-        <input id="recipientPhone" placeholder="Recipient phone number">
-      </div>
-
-      <div class="form-section">
-        <h4>Package Information</h4>
-
-        <label>Package Description</label>
-        <textarea id="packageDescription" placeholder="Describe the package"></textarea>
-
-        <label>Weight</label>
-        <input id="weight" placeholder="Package weight">
-
-        <label>Destination</label>
-        <input id="destination" placeholder="Destination">
-
-        <label>Shipment Status</label>
-        <select id="shipmentStatus">
-          <option value="">Select status</option>
-          <option>Shipment received</option>
-          <option>Processing</option>
-          <option>In transit</option>
-          <option>Out for delivery</option>
-          <option>Delivered</option>
-        </select>
-      </div>
-
-    </div>
-
-    <div class="form-section">
-      <h4>Payment Information</h4>
-
-      <label>Delivery Charges</label>
-      <input id="deliveryCharges" placeholder="Enter amount">
-
-      <label>Other Applicable Fees</label>
-      <input id="otherFees" placeholder="Enter amount or None">
-
-      <label>Total Amount Paid</label>
-      <input id="totalPaid" placeholder="Enter amount">
-
-      <label>Payment Status</label>
-      <select id="paymentStatus">
-        <option value="">Select payment status</option>
-        <option>Paid</option>
-        <option>Partially Paid</option>
-        <option>Unpaid</option>
-      </select>
-    </div>
-
-    <div class="form-section">
-      <h4>Authorization</h4>
-
-      <label>Sender's Signature / Name</label>
-      <input id="senderSignature" placeholder="Sender signature or name">
-
-      <label>Authorized Company Representative</label>
-      <input id="companySignature" placeholder="Representative name">
-    </div>
-
-    <button class="blue-button" id="generateBtn">
-      Generate Receipt Preview
-    </button>
-
-    <button id="logoutBtn">Sign Out</button>
-
-  </div>
-
-  <div id="receiptPreview">
-
-    <div class="receipt">
-
-      <div class="receipt-logo">
-        <img src="logo.png" alt="Elite Global Courier Logo"
-             onerror="this.style.display='none'">
-
-        <div class="company-name">ELITE GLOBAL COURIER</div>
-
-        <p class="tracking-link">Track your shipment:</p>
-
-        <a class="tracking-link"
-           href="https://britonmiracle-create.github.io/elite-global-diplomatic-courier/">
-          https://britonmiracle-create.github.io/elite-global-diplomatic-courier/
-        </a>
-      </div>
-
-      <h2 class="receipt-title">SHIPMENT RECEIPT</h2>
-
-      <div class="receipt-dates">
-        <p><b>Receipt Number:</b><br><span id="p_receiptNumber"></span></p>
-        <p><b>Tracking Number:</b><br><span id="p_trackingNumber"></span></p>
-        <p><b>Date of Receipt:</b><br><span id="p_receiptDate"></span></p>
-        <p><b>Shipment Date:</b><br><span id="p_shipmentDate"></span></p>
-        <p><b>Expected Delivery:</b><br><span id="p_deliveryDate"></span></p>
-      </div>
-
-      <div class="receipt-columns">
-
-        <div>
-
-          <div class="receipt-section">
-            <h4>RECIPIENT INFORMATION</h4>
-            <p><b>Full Name:</b> <span id="p_recipientName"></span></p>
-            <p><b>Full Address:</b> <span id="p_recipientAddress"></span></p>
-            <p><b>Phone Number:</b> <span id="p_recipientPhone"></span></p>
-          </div>
-
-          <div class="receipt-section">
-            <h4>PAYMENT SUMMARY</h4>
-            <p><b>Delivery Charges:</b> <span id="p_deliveryCharges"></span></p>
-            <p><b>Other Applicable Fees:</b> <span id="p_otherFees"></span></p>
-            <p class="receipt-total">Total Amount Paid: <span id="p_totalPaid"></span></p>
-            <p><b>Payment Status:</b> <span id="p_paymentStatus"></span></p>
-          </div>
-
-        </div>
-
-        <div>
-
-          <div class="receipt-section">
-            <h4>SENDER INFORMATION</h4>
-            <p><b>Full Name:</b> <span id="p_senderName"></span></p>
-            <p><b>Full Address:</b> <span id="p_senderAddress"></span></p>
-            <p><b>Phone Number:</b> <span id="p_senderPhone"></span></p>
-          </div>
-
-          <div class="receipt-section">
-            <h4>PACKAGE INFORMATION</h4>
-            <p><b>Description:</b> <span id="p_packageDescription"></span></p>
-            <p><b>Weight:</b> <span id="p_weight"></span></p>
-            <p><b>Destination:</b> <span id="p_destination"></span></p>
-            <p><b>Shipment Status:</b> <span id="p_shipmentStatus"></span></p>
-          </div>
-
-        </div>
-
-      </div>
-
-      <div class="authorization">
-        <h4>AUTHORIZATION</h4>
-
-        <div class="signature-row">
-
-          <div class="signature-line">
-            Sender's Signature<br>
-            <b id="p_senderSignature"></b>
-          </div>
-
-          <div class="signature-line">
-            Authorized Company Representative's Signature<br>
-            <b id="p_companySignature"></b>
-          </div>
-
-        </div>
-      </div>
-
-      <div class="customs-note">
-        Any customs duties or clearance fees assessed by the relevant
-        authorities, if applicable, must be settled by the recipient
-        before delivery.
-      </div>
-
-      <div class="receipt-footer">
-        Thank you for choosing Elite Global Courier.
-      </div>
-
-    </div>
-
-    <div class="no-print" style="text-align:center; margin-top:20px">
-      <button onclick="window.print()">Print / Save as PDF</button>
-      <button class="blue-button" onclick="editReceipt()">Edit Receipt</button>
-    </div>
-
-  </div>
-
+<div class="panel" id="dashboard">
+
+<header>
+<h1>ELITE GLOBAL COURIER</h1>
+<p>Administrator Dashboard</p>
+</header>
+
+<div class="no-print">
+<div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap">
+<h3>Create New Shipment</h3>
+<button class="danger" id="logoutBtn">Sign Out</button>
+</div>
+
+<form id="shipmentForm">
+
+<div class="columns">
+
+<div class="section">
+<h4>Receipt Information</h4>
+<label>Receipt Number</label>
+<input id="receipt_number" required>
+<label>Tracking Number</label>
+<input id="tracking_number" required>
+<label>Receipt Date</label>
+<input id="receipt_date" type="date">
+<label>Shipment Date</label>
+<input id="shipment_date" type="date">
+<label>Expected Delivery Date</label>
+<input id="expected_delivery_date" type="date">
+</div>
+
+<div class="section">
+<h4>Sender Information</h4>
+<label>Full Name</label>
+<input id="sender_name" required>
+<label>Full Address</label>
+<textarea id="sender_address"></textarea>
+<label>Phone Number</label>
+<input id="sender_phone">
+</div>
+
+</div>
+
+<div class="columns">
+
+<div class="section">
+<h4>Recipient Information</h4>
+<label>Full Name</label>
+<input id="recipient_name" required>
+<label>Full Address</label>
+<textarea id="recipient_address"></textarea>
+<label>Phone Number</label>
+<input id="recipient_phone">
+</div>
+
+<div class="section">
+<h4>Package Information</h4>
+<label>Description</label>
+<textarea id="description"></textarea>
+<label>Weight</label>
+<input id="weight">
+<label>Destination</label>
+<input id="destination" required>
+<label>Shipment Status</label>
+<select id="shipment_status">
+<option>Shipment received</option>
+<option>Processing</option>
+<option>In transit</option>
+<option>Out for delivery</option>
+<option>Delivered</option>
+</select>
+</div>
+
+</div>
+
+<div class="section">
+<h4>Payment Information</h4>
+<label>Currency</label>
+<select id="currency">
+<option value="USD">USD</option>
+<option value="NGN">NGN</option>
+<option value="EUR">EUR</option>
+<option value="GBP">GBP</option>
+</select>
+<label>Delivery Charges</label>
+<input id="delivery_charges" type="number" min="0" step="0.01">
+<label>Other Applicable Fees</label>
+<input id="other_fees" type="number" min="0" step="0.01" value="0">
+<label>Total Amount Paid</label>
+<input id="total_paid" type="number" min="0" step="0.01">
+<label>Payment Status</label>
+<select id="payment_status">
+<option>Unpaid</option>
+<option>Partially Paid</option>
+<option>Paid</option>
+</select>
+</div>
+
+<div class="section">
+<h4>Authorization</h4>
+<label>Sender's Signature / Name</label>
+<input id="sender_signature">
+<label>Authorized Company Representative</label>
+<input id="company_representative">
+</div>
+
+<button type="submit" id="saveBtn">Save Shipment & Generate Receipt</button>
+<button type="button" class="blue" id="clearBtn">Clear Form</button>
+<p id="saveMessage"></p>
+</form>
+
+<hr>
+<h3>Saved Shipments</h3>
+<button class="blue" id="refreshBtn">Refresh Shipments</button>
+<div id="saved">Loading shipments...</div>
+</div>
+
+<div id="receipt">
+<div class="receipt">
+<div class="receipt-head">
+<h2>ELITE GLOBAL COURIER</h2>
+<p>GLOBAL SHIPPING & DELIVERY</p>
+<h2>SHIPMENT RECEIPT</h2>
+</div>
+
+<p><b>Receipt Number:</b> <span id="r_receipt_number"></span></p>
+<p><b>Tracking Number:</b> <span id="r_tracking_number"></span></p>
+<p><b>Receipt Date:</b> <span id="r_receipt_date"></span></p>
+<p><b>Shipment Date:</b> <span id="r_shipment_date"></span></p>
+<p><b>Expected Delivery:</b> <span id="r_expected_delivery_date"></span></p>
+
+<div class="receipt-grid">
+<div>
+<h4>SENDER INFORMATION</h4>
+<p><b>Name:</b> <span id="r_sender_name"></span></p>
+<p><b>Address:</b> <span id="r_sender_address"></span></p>
+<p><b>Phone:</b> <span id="r_sender_phone"></span></p>
+
+<h4>PACKAGE INFORMATION</h4>
+<p><b>Description:</b> <span id="r_description"></span></p>
+<p><b>Weight:</b> <span id="r_weight"></span></p>
+<p><b>Destination:</b> <span id="r_destination"></span></p>
+<p><b>Status:</b> <span id="r_shipment_status"></span></p>
+</div>
+
+<div>
+<h4>RECIPIENT INFORMATION</h4>
+<p><b>Name:</b> <span id="r_recipient_name"></span></p>
+<p><b>Address:</b> <span id="r_recipient_address"></span></p>
+<p><b>Phone:</b> <span id="r_recipient_phone"></span></p>
+
+<h4>PAYMENT SUMMARY</h4>
+<p><b>Delivery Charges:</b> <span id="r_delivery_charges"></span></p>
+<p><b>Other Fees:</b> <span id="r_other_fees"></span></p>
+<p class="total"><b>Total Amount Paid:</b> <span id="r_total_paid"></span></p>
+<p><b>Payment Status:</b> <span id="r_payment_status"></span></p>
+</div>
+</div>
+
+<h4>AUTHORIZATION</h4>
+<div class="signatures">
+<div class="signature">Sender's Signature<br><b id="r_sender_signature"></b></div>
+<div class="signature">Authorized Representative<br><b id="r_company_representative"></b></div>
+</div>
+
+<div class="footer">
+<p>Thank you for choosing Elite Global Courier.</p>
+<p>Shipment information should be verified before delivery.</p>
+</div>
+</div>
+
+<div class="no-print" style="text-align:center">
+<button onclick="window.print()">Print / Save as PDF</button>
+<button class="blue" id="backBtn">Back to Dashboard</button>
+</div>
+</div>
 </div>
 
 <script>
-const SUPABASE_URL =
-  "https://wsuypphdvupcmqgduely.supabase.co";
+const SUPABASE_URL = "https://wsuypphdvupcmqgduely.supabase.co";
+const SUPABASE_KEY = "sb_publishable_rkvP6lk0jgxgvkxcXQh1Fw_L6EMkfmu";
 
-const SUPABASE_KEY =
-  "sb_publishable_rkvP6lk0jgxgvkxcXQh1Fw_L6EMkfmu";
+const db = window.supabase.createClient(SUPABASE_URL,SUPABASE_KEY);
 
-const client = window.supabase.createClient(
-  SUPABASE_URL,
-  SUPABASE_KEY
-);
+const $ = id => document.getElementById(id);
 
-const loginBox = document.getElementById("loginBox");
-const dashboard = document.getElementById("dashboard");
-const message = document.getElementById("message");
-const loginBtn = document.getElementById("loginBtn");
-
-function showLogin() {
-  loginBox.style.display = "block";
-  dashboard.style.display = "none";
+function showLogin(){
+$("login").style.display="block";
+$("dashboard").style.display="none";
+$("receipt").style.display="none";
 }
 
-function showDashboard() {
-  loginBox.style.display = "none";
-  dashboard.style.display = "block";
+function showDashboard(){
+$("login").style.display="none";
+$("dashboard").style.display="block";
+$("receipt").style.display="none";
+loadShipments();
 }
 
-loginBtn.onclick = async function() {
-  message.textContent = "Signing in...";
-  loginBtn.disabled = true;
+function today(){
+return new Date().toISOString().slice(0,10);
+}
 
-  const email = document.getElementById("email").value.trim();
-  const password = document.getElementById("password").value;
+function generateNumber(prefix){
+return prefix + Date.now().toString().slice(-10);
+}
 
-  if (!email || !password) {
-    message.textContent = "Enter your email and password.";
-    loginBtn.disabled = false;
-    return;
-  }
+$("receipt_date").value=today();
+$("shipment_date").value=today();
+$("receipt_number").value=generateNumber("EGC-R-");
+$("tracking_number").value=generateNumber("EGC-");
 
-  try {
-    const { error } = await client.auth.signInWithPassword({
-      email,
-      password
-    });
+$("loginBtn").onclick=async()=>{
+$("message").textContent="Signing in...";
+$("loginBtn").disabled=true;
 
-    if (error) {
-      message.textContent = error.message;
-    } else {
-      message.textContent = "";
-      showDashboard();
-    }
-  } catch (error) {
-    message.textContent = "Unable to sign in. Please try again.";
-  }
-
-  loginBtn.disabled = false;
-};
-
-document.getElementById("logoutBtn").onclick = async function() {
-  const { error } = await client.auth.signOut();
-
-  if (error) {
-    message.textContent = error.message;
-  } else {
-    showLogin();
-  }
-};
-
-client.auth.onAuthStateChange((_event, session) => {
-  if (session) {
-    showDashboard();
-  } else {
-    showLogin();
-  }
+const {error}=await db.auth.signInWithPassword({
+email:$("email").value.trim(),
+password:$("password").value
 });
 
-client.auth.getSession().then(({ data, error }) => {
-  if (!error && data.session) {
-    showDashboard();
-  } else {
-    showLogin();
-  }
-});
-
-function getValue(id) {
-  const element = document.getElementById(id);
-  return element.value.trim() || "Not provided";
-}
-
-function setPreview(id, value) {
-  document.getElementById("p_" + id).textContent = value;
-}
-
-document.getElementById("generateBtn").onclick = function() {
-
-  const fields = [
-    "receiptNumber",
-    "trackingNumber",
-    "receiptDate",
-    "shipmentDate",
-    "deliveryDate",
-    "senderName",
-    "senderAddress",
-    "senderPhone",
-    "recipientName",
-    "recipientAddress",
-    "recipientPhone",
-    "packageDescription",
-    "weight",
-    "destination",
-    "shipmentStatus",
-    "deliveryCharges",
-    "otherFees",
-    "totalPaid",
-    "paymentStatus",
-    "senderSignature",
-    "companySignature"
-  ];
-
-  fields.forEach(id => {
-    setPreview(id, getValue(id));
-  });
-
-  document.getElementById("receiptPreview").style.display = "block";
-
-  document.getElementById("receiptPreview").scrollIntoView({
-    behavior: "smooth"
-  });
+$("loginBtn").disabled=false;
+$("message").textContent=error?error.message:"";
 };
 
-function editReceipt() {
-  document.getElementById("receiptPreview").style.display = "none";
+$("logoutBtn").onclick=async()=>{
+const {error}=await db.auth.signOut();
+if(error) $("saveMessage").textContent=error.message;
+};
 
-  document.getElementById("dashboard").scrollIntoView({
-    behavior: "smooth"
-  });
+db.auth.onAuthStateChange((_event,session)=>{
+if(session) showDashboard();
+else showLogin();
+});
+
+db.auth.getSession().then(({data,error})=>{
+if(!error && data.session) showDashboard();
+else showLogin();
+});
+
+function formValue(id){
+return $(id).value.trim();
 }
+
+function fillReceipt(data){
+const fields=[
+"receipt_number","tracking_number","receipt_date",
+"shipment_date","expected_delivery_date","sender_name",
+"sender_address","sender_phone","recipient_name",
+"recipient_address","recipient_phone","description",
+"weight","destination","shipment_status","delivery_charges",
+"other_fees","total_paid","payment_status",
+"sender_signature","company_representative"
+];
+
+fields.forEach(field=>{
+$("r_"+field).textContent=data[field] ?? "Not provided";
+});
+
+$("receipt").style.display="block";
+$("receipt").scrollIntoView({behavior:"smooth"});
+}
+
+$("shipmentForm").onsubmit=async(e)=>{
+e.preventDefault();
+
+const {data:sessionData}=await db.auth.getSession();
+if(!sessionData.session){
+showLogin();
+return;
+}
+
+const amount=id=>{
+const value=$(id).value.trim();
+return value===""?null:Number(value);
+};
+
+const data={
+receipt_number:formValue("receipt_number"),
+tracking_number:formValue("tracking_number"),
+receipt_date:formValue("receipt_date")||null,
+shipment_date:formValue("shipment_date")||null,
+expected_delivery_date:formValue("expected_delivery_date")||null,
+sender_name:formValue("sender_name"),
+sender_address:formValue("sender_address"),
+sender_phone:formValue("sender_phone"),
+recipient_name:formValue("recipient_name"),
+recipient_address:formValue("recipient_address"),
+recipient_phone:formValue("recipient_phone"),
+description:formValue("description"),
+weight:formValue("weight"),
+destination:formValue("destination"),
+shipment_status:formValue("shipment_status"),
+delivery_charges:amount("delivery_charges"),
+other_fees:amount("other_fees"),
+total_paid:amount("total_paid"),
+payment_status:formValue("payment_status"),
+sender_signature:formValue("sender_signature"),
+company_representative:formValue("company_representative"),
+currency:formValue("currency")
+};
+
+if(data.total_paid===null){
+$("saveMessage").textContent="Enter the actual amount paid. Use 0 if nothing has been paid.";
+return;
+}
+
+$("saveBtn").disabled=true;
+$("saveMessage").textContent="Saving shipment...";
+
+const {data:record,error}=await db
+.from("shipments")
+.insert(data)
+.select()
+.single();
+
+$("saveBtn").disabled=false;
+
+if(error){
+$("saveMessage").textContent="Could not save: "+error.message;
+return;
+}
+
+$("saveMessage").textContent="Shipment saved successfully.";
+fillReceipt({...data,currency:data.currency});
+loadShipments();
+};
+
+async function loadShipments(){
+const {data:sessionData}=await db.auth.getSession();
+if(!sessionData.session)return;
+
+$("saved").textContent="Loading...";
+
+const {data,error}=await db
+.from("shipments")
+.select("id,tracking_number,sender_name,recipient_name,destination,shipment_status,created_at")
+.order("created_at",{ascending:false});
+
+if(error){
+$("saved").textContent="Unable to load shipments: "+error.message;
+return;
+}
+
+if(!data.length){
+$("saved").textContent="No shipments saved yet.";
+return;
+}
+
+const table=document.createElement("table");
+const head=document.createElement("tr");
+
+["Tracking Number","Sender","Recipient","Destination","Status","Action"].forEach(name=>{
+const th=document.createElement("th");
+th.textContent=name;
+head.appendChild(th);
+});
+table.appendChild(head);
+
+data.forEach(item=>{
+const row=document.createElement("tr");
+
+[
+item.tracking_number,item.sender_name,item.recipient_name,
+item.destination,item.shipment_status
+].forEach(value=>{
+const cell=document.createElement("td");
+cell.textContent=value||"";
+row.appendChild(cell);
+});
+
+const cell=document.createElement("td");
+const select=document.createElement("select");
+
+[
+"Shipment received","Processing","In transit",
+"Out for delivery","Delivered"
+].forEach(status=>{
+const option=document.createElement("option");
+option.value=status;
+option.textContent=status;
+option.selected=status===item.shipment_status;
+select.appendChild(option);
+});
+
+select.onchange=async()=>{
+const {error}=await db.from("shipments")
+.update({shipment_status:select.value})
+.eq("id",item.id);
+
+if(error){
+alert("Update failed: "+error.message);
+loadShipments();
+}else{
+alert("Shipment status updated.");
+}
+};
+
+cell.appendChild(select);
+row.appendChild(cell);
+table.appendChild(row);
+});
+
+$("saved").replaceChildren(table);
+}
+
+$("refreshBtn").onclick=loadShipments;
+
+$("clearBtn").onclick=()=>{
+$("shipmentForm").reset();
+$("receipt_date").value=today();
+$("shipment_date").value=today();
+$("receipt_number").value=generateNumber("EGC-R-");
+$("tracking_number").value=generateNumber("EGC-");
+$("saveMessage").textContent="";
+};
+
+$("backBtn").onclick=()=>{
+$("receipt").style.display="none";
+$("dashboard").scrollIntoView({behavior:"smooth"});
+};
 </script>
-
 </body>
 </html>
