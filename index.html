@@ -2,461 +2,290 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Elite Global Courier — fast, secure and reliable courier services.">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Elite Global Courier — fast, secure and reliable courier enquiries and shipment tracking.">
 <title>Elite Global Courier | Connecting the World</title>
 
 <style>
 :root {
-  --navy:#071d49;
-  --blue:#0758ad;
-  --gold:#d7a51e;
-  --ink:#10213f;
-  --muted:#64748b;
-  --pale:#f4f7fc;
+  --navy: #071b36;
+  --navy2: #102d50;
+  --gold: #d6ad55;
+  --white: #ffffff;
+  --light: #f4f6fa;
+  --text: #263449;
+  --muted: #68778b;
+  --border: #dce3ed;
 }
-* {box-sizing:border-box}
-html {scroll-behavior:smooth}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-  margin:0;
-  font-family:Arial,Helvetica,sans-serif;
-  color:var(--ink);
-  line-height:1.6;
+  margin: 0;
+  font-family: Arial, Helvetica, sans-serif;
+  color: var(--text);
+  background: var(--white);
+  line-height: 1.6;
 }
-.wrap {width:min(1120px,92%);margin:auto}
-a {text-decoration:none;color:inherit}
 header {
-  background:var(--navy);
-  color:white;
-  position:sticky;
-  top:0;
-  z-index:10;
-  box-shadow:0 3px 18px #06163835;
-}
-.nav {
-  min-height:76px;
-  display:flex;
-  align-items:center;
-  justify-content:space-between;
-  gap:20px;
+  background: var(--navy);
+  color: white;
+  padding: 16px 5%;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 12px;
 }
 .brand {
-  display:flex;
-  align-items:center;
-  gap:10px;
-  font-weight:900;
-  letter-spacing:.7px;
+  font-size: 19px;
+  font-weight: 800;
+  letter-spacing: 1px;
 }
-.brand-mark {
-  width:42px;height:42px;
-  border:2px solid var(--gold);
-  border-radius:50%;
-  display:grid;
-  place-items:center;
-  color:var(--gold);
+.brand span { color: var(--gold); }
+nav { display: flex; gap: 20px; flex-wrap: wrap; }
+nav a {
+  color: white;
+  text-decoration: none;
+  font-size: 14px;
 }
-.brand small {
-  display:block;
-  font-size:10px;
-  letter-spacing:2px;
-  color:#dce6f8;
-}
-nav {display:flex;gap:22px;font-size:14px}
-nav a:hover {color:var(--gold)}
-.btn {
-  display:inline-block;
-  border:0;
-  border-radius:5px;
-  padding:13px 20px;
-  background:var(--gold);
-  color:var(--navy);
-  font-weight:800;
-  cursor:pointer;
-}
-.btn:disabled {opacity:.6;cursor:not-allowed}
-.btn-outline {
-  background:transparent;
-  color:white;
-  border:1px solid #ffffff80;
-  margin-left:8px;
-}
-.notice {
-  background:#fff8e6;
-  border-block:1px solid #f1dfae;
-  color:#6d5311;
-  font-size:12px;
-  padding:10px 0;
-}
+nav a:hover { color: var(--gold); }
 .hero {
-  background:linear-gradient(135deg,#06183a,#0b3474);
-  color:white;
-  padding:65px 0;
+  background: linear-gradient(120deg, #071b36, #173d65);
+  color: white;
+  padding: 75px 6%;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  align-items: center;
+  gap: 35px;
 }
-.hero-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:42px;
-  align-items:center;
+.hero h1 {
+  font-size: clamp(32px, 5vw, 54px);
+  line-height: 1.12;
+  margin: 12px 0;
 }
+.hero h1 span { color: var(--gold); }
+.hero p { color: #e0e8f2; max-width: 580px; }
 .eyebrow {
-  color:var(--gold);
-  font-size:12px;
-  letter-spacing:2px;
-  text-transform:uppercase;
-  font-weight:800;
+  color: var(--gold);
+  font-weight: bold;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  font-size: 12px;
 }
-h1 {
-  font-size:clamp(38px,5vw,58px);
-  line-height:1.08;
-  margin:14px 0 18px;
-}
-.hero p {color:#dce7f7}
 .hero-art {
-  min-height:300px;
-  border:3px solid var(--gold);
-  border-radius:14px;
-  background:linear-gradient(145deg,#0d4386,#061632);
-  display:grid;
-  place-items:center;
-  text-align:center;
-  padding:25px;
-  box-shadow:0 20px 45px #0005;
+  min-height: 240px;
+  border: 1px solid rgba(214,173,85,.55);
+  border-radius: 18px;
+  background: radial-gradient(circle at center, #244d75, #0b2341);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 100px;
 }
-.hero-art strong {
-  color:var(--gold);
-  display:block;
-  font-size:clamp(30px,5vw,48px);
+.btn {
+  display: inline-block;
+  background: var(--gold);
+  color: var(--navy);
+  padding: 13px 22px;
+  border-radius: 5px;
+  text-decoration: none;
+  font-weight: bold;
+  border: none;
+  cursor: pointer;
 }
-.hero-art span {color:white;letter-spacing:3px}
-.track-card {
-  margin-top:28px;
-  background:white;
-  color:var(--ink);
-  border-radius:10px;
-  padding:22px;
-  box-shadow:0 12px 35px #00102b45;
+.btn:hover { filter: brightness(1.06); }
+section { padding: 55px 6%; }
+.section-title {
+  text-align: center;
+  margin: 0 auto 30px;
+  max-width: 700px;
 }
-.track-card h2 {margin:0 0 6px;font-size:21px}
-.track-card p {color:var(--muted);font-size:13px}
-.track-row {display:flex;gap:9px}
-input,select,textarea {
-  width:100%;
-  min-width:0;
-  padding:12px;
-  border:1px solid #cbd5e1;
-  border-radius:5px;
-  font:inherit;
-  background:white;
-}
-.result {
-  display:none;
-  margin-top:12px;
-  padding:12px;
-  background:#fff7e4;
-  border-radius:6px;
-  font-size:13px;
-  color:#684e10;
-}
-section {padding:68px 0}
-.head {
-  text-align:center;
-  max-width:690px;
-  margin:0 auto 35px;
-}
-.head h2 {font-size:32px;margin:7px 0}
-.head p {color:var(--muted)}
+.section-title h2 { color: var(--navy); font-size: 29px; margin-bottom: 8px; }
+.section-title p { color: var(--muted); }
 .features {
-  display:grid;
-  grid-template-columns:repeat(4,1fr);
-  gap:16px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 20px;
 }
 .feature {
-  padding:22px 16px;
-  border:1px solid #e4e9f1;
-  border-radius:9px;
-  text-align:center;
+  background: var(--light);
+  border-radius: 10px;
+  padding: 25px;
+  text-align: center;
 }
-.icon {font-size:29px}
-.feature h3 {font-size:16px;margin:8px 0 4px}
-.feature p,.service p {font-size:13px;color:var(--muted)}
-.pale {background:var(--pale)}
-.services {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:18px;
-}
-.service {
-  background:white;
-  padding:24px;
-  border-radius:9px;
-  border:1px solid #e5eaf2;
-}
-.service h3 {margin:8px 0}
-.steps {
-  display:grid;
-  grid-template-columns:repeat(3,1fr);
-  gap:20px;
-}
-.step {padding:22px;border-radius:9px;background:#f6f8fc}
-.num {
-  display:grid;
-  place-items:center;
-  width:36px;height:36px;
-  border-radius:50%;
-  background:var(--navy);
-  color:var(--gold);
-  font-weight:900;
-}
-.about {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:36px;
-  align-items:center;
-}
-.promise {
-  background:var(--navy);
-  color:white;
-  padding:30px;
-  border-radius:10px;
-}
-.promise p {color:#d9e3f2}
+.feature .symbol { font-size: 34px; }
+.feature h3 { color: var(--navy); margin-bottom: 5px; }
+.feature p { color: var(--muted); font-size: 14px; }
+.form-section { background: var(--light); }
 .form-card {
-  max-width:850px;
-  margin:auto;
-  background:white;
-  padding:26px;
-  border:1px solid #e5eaf2;
-  border-radius:10px;
-  box-shadow:0 8px 28px #10213f10;
-}
-.form-grid {
-  display:grid;
-  grid-template-columns:1fr 1fr;
-  gap:15px;
+  max-width: 900px;
+  margin: auto;
+  background: white;
+  padding: 28px;
+  border-radius: 12px;
+  box-shadow: 0 5px 25px rgba(7,27,54,.07);
 }
 .form-card h3 {
-  color:var(--navy);
-  border-bottom:1px solid #e5eaf2;
-  padding-bottom:8px;
-  margin-top:24px;
+  color: var(--navy);
+  border-bottom: 2px solid var(--gold);
+  padding-bottom: 8px;
+  margin-top: 28px;
 }
-.field label {
-  display:block;
-  font-size:13px;
-  font-weight:700;
-  margin-bottom:5px;
+.form-card h3:first-child { margin-top: 0; }
+.form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 15px;
 }
-.field.full {grid-column:1/-1}
-.field textarea {min-height:90px;resize:vertical}
+.field { display: flex; flex-direction: column; gap: 6px; }
+.field.full { grid-column: 1 / -1; }
+label { font-weight: 600; font-size: 13px; }
+input, select, textarea {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid var(--border);
+  border-radius: 5px;
+  font: inherit;
+  background: white;
+  color: var(--text);
+}
+textarea { min-height: 85px; resize: vertical; }
+input:focus, select:focus, textarea:focus {
+  outline: 2px solid rgba(214,173,85,.35);
+  border-color: var(--gold);
+}
 .checkline {
-  display:flex;
-  gap:10px;
-  align-items:flex-start;
-  margin:15px 0;
-  font-size:13px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  margin: 15px 0;
+  font-size: 13px;
 }
-.checkline input {width:auto;margin-top:5px}
-.form-message {
-  display:none;
-  padding:12px;
-  margin:15px 0;
-  border-radius:6px;
-  background:#eef6ff;
-  color:var(--navy);
+.checkline input { width: auto; margin-top: 4px; }
+.notice {
+  background: #fff8e9;
+  border-left: 4px solid var(--gold);
+  padding: 12px;
+  font-size: 13px;
+  margin: 18px 0;
 }
-.contact {
-  background:var(--navy);
-  color:white;
-  text-align:center;
+.status-message {
+  margin-top: 15px;
+  padding: 12px;
+  border-radius: 5px;
+  display: none;
+  overflow-wrap: anywhere;
 }
-.contact p {color:#d9e3f2}
+.status-message.success { display: block; background: #e8f7ed; color: #176534; }
+.status-message.error { display: block; background: #fff0f0; color: #a32323; }
+.tracking {
+  background: var(--navy);
+  color: white;
+}
+.tracking .section-title h2 { color: white; }
+.tracking .section-title p { color: #d4dfec; }
+.track-card {
+  max-width: 700px;
+  margin: auto;
+  background: white;
+  color: var(--text);
+  padding: 25px;
+  border-radius: 10px;
+}
+.track-row {
+  padding: 13px 0;
+  border-bottom: 1px solid var(--border);
+}
+.track-row strong { color: var(--navy); }
+.track-history { margin-top: 20px; }
+.track-history-item {
+  border-left: 3px solid var(--gold);
+  padding: 5px 0 15px 15px;
+  margin-left: 5px;
+}
 footer {
-  background:#04122d;
-  color:#d2dced;
-  padding:23px 0;
-  font-size:12px;
+  background: #041226;
+  color: #d5deea;
+  text-align: center;
+  padding: 30px 6%;
+  font-size: 13px;
 }
-.foot {
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-  flex-wrap:wrap;
-}
-@media(max-width:760px) {
-  nav {display:none}
-  .hero-grid,.about {grid-template-columns:1fr}
-  .features {grid-template-columns:repeat(2,1fr)}
-  .services,.steps {grid-template-columns:1fr}
-  .hero {padding:48px 0}
-  section {padding:52px 0}
-  .track-row {flex-direction:column}
-  .btn-outline {margin:8px 0 0}
-  .form-grid {grid-template-columns:1fr}
+footer strong { color: var(--gold); }
+@media(max-width: 700px) {
+  .hero { grid-template-columns: 1fr; padding: 55px 6%; }
+  .hero-art { min-height: 170px; font-size: 75px; }
+  .features { grid-template-columns: 1fr; }
+  .form-grid { grid-template-columns: 1fr; }
+  .field.full { grid-column: auto; }
+  .form-card { padding: 19px; }
+  nav { gap: 12px; }
 }
 </style>
 </head>
 
 <body>
+
 <header>
-  <div class="wrap nav">
-    <a class="brand" href="#">
-      <span class="brand-mark">EGC</span>
-      <span>ELITE GLOBAL<small>COURIER & LOGISTICS</small></span>
-    </a>
-    <nav>
-      <a href="#services">Services</a>
-      <a href="#tracking">Track Shipment</a>
-      <a href="#booking">Book Shipment</a>
-      <a href="#about">About Us</a>
-      <a href="#contact">Contact</a>
-    </nav>
-    <a class="btn" href="#booking">Book Shipment</a>
-  </div>
+  <div class="brand">ELITE GLOBAL <span>COURIER</span></div>
+  <nav>
+    <a href="#home">Home</a>
+    <a href="#services">Services</a>
+    <a href="#booking">Send a Package</a>
+    <a href="#tracking">Track Shipment</a>
+    <a href="#contact">Contact</a>
+  </nav>
 </header>
 
-<div class="notice">
-  <div class="wrap">
-    <strong>Service transparency:</strong>
-    Elite Global Courier is an independent courier brand, not a government agency, embassy, or diplomatic mission.
-  </div>
-</div>
-
 <main>
-<section class="hero">
-  <div class="wrap hero-grid">
-    <div>
-      <div class="eyebrow">Fast · Secure · Reliable</div>
-      <h1>Connecting the World,<br>
-        <span style="color:#e3b331">Delivering Your Dreams.</span>
-      </h1>
-      <p>
-        Courier and logistics support for individuals and businesses.
-        Enquire about domestic and international shipping with clear
-        service information and documented terms.
-      </p>
-      <a class="btn" href="#services">Explore Services</a>
-      <a class="btn btn-outline" href="#tracking">Track Shipment</a>
+<section class="hero" id="home">
+  <div>
+    <div class="eyebrow">Fast • Secure • Reliable</div>
+    <h1>Connecting the World, <span>Delivering Your Dreams.</span></h1>
+    <p>
+      Welcome to Elite Global Courier. Submit your shipment enquiry
+      and follow your shipment progress using your tracking number.
+    </p>
+    <a class="btn" href="#booking">Send a Package</a>
+    <a class="btn" href="#tracking" style="margin-left:8px;background:white;">Track Shipment</a>
+  </div>
+  <div class="hero-art" aria-label="Courier delivery illustration">📦✈️</div>
+</section>
 
-      <div class="track-card" id="tracking">
-        <h2>Track your shipment</h2>
-        <p>Enter the tracking number provided for your shipment.</p>
-        <form id="trackForm">
-          <div class="track-row">
-            <input id="trackCode" required
-              placeholder="Enter tracking number"
-              aria-label="Tracking number">
-            <button class="btn" id="trackButton">Check Status</button>
-          </div>
-        </form>
-        <div class="result" id="trackResult" role="status"></div>
-      </div>
+<section id="services">
+  <div class="section-title">
+    <div class="eyebrow">What We Do</div>
+    <h2>Courier Services</h2>
+    <p>Submit your delivery requirements and our team can follow up with you.</p>
+  </div>
+  <div class="features">
+    <div class="feature">
+      <div class="symbol">📦</div>
+      <h3>Package Delivery</h3>
+      <p>Shipment enquiries for personal and business packages.</p>
     </div>
-
-    <div class="hero-art">
-      <div>
-        <strong>ELITE GLOBAL</strong>
-        <span>COURIER & LOGISTICS</span>
-        <p>Fast · Secure · Reliable</p>
-        <div style="font-size:70px">✈️ 📦 🌍</div>
-      </div>
+    <div class="feature">
+      <div class="symbol">🌍</div>
+      <h3>International Enquiries</h3>
+      <p>Provide your pickup and destination details for review.</p>
+    </div>
+    <div class="feature">
+      <div class="symbol">🔎</div>
+      <h3>Shipment Tracking</h3>
+      <p>Check the latest shipment updates entered by our team.</p>
     </div>
   </div>
 </section>
 
-<section>
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Why choose us</div>
-      <h2>Moving What Matters</h2>
-      <p>Clear communication and dependable support throughout the shipping process.</p>
-    </div>
-    <div class="features">
-      <div class="feature">
-        <div class="icon">🌍</div>
-        <h3>Global Reach</h3>
-        <p>Shipping enquiries for destinations around the world.</p>
-      </div>
-      <div class="feature">
-        <div class="icon">🔒</div>
-        <h3>Careful Handling</h3>
-        <p>Package information and handling requirements recorded clearly.</p>
-      </div>
-      <div class="feature">
-        <div class="icon">📦</div>
-        <h3>Shipment Support</h3>
-        <p>Assistance with shipment enquiries and delivery updates.</p>
-      </div>
-      <div class="feature">
-        <div class="icon">🤝</div>
-        <h3>Customer Service</h3>
-        <p>Helpful communication from enquiry through delivery.</p>
-      </div>
-    </div>
+<section class="form-section" id="booking">
+  <div class="section-title">
+    <div class="eyebrow">Shipment Request</div>
+    <h2>Send a Package</h2>
+    <p>Complete the information below to submit a shipment enquiry.</p>
   </div>
-</section>
 
-<section class="pale" id="services">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Our services</div>
-      <h2>Courier Solutions</h2>
-      <p>Choose the service that best suits your shipping needs.</p>
-    </div>
-    <div class="services">
-      <div class="service">
-        <div class="icon">✈️</div>
-        <h3>International Shipping</h3>
-        <p>Enquire about sending packages between countries.</p>
-      </div>
-      <div class="service">
-        <div class="icon">🚚</div>
-        <h3>Domestic Delivery</h3>
-        <p>Enquire about package collection and delivery within a country.</p>
-      </div>
-      <div class="service">
-        <div class="icon">🏢</div>
-        <h3>Business Logistics</h3>
-        <p>Shipping support for businesses and regular senders.</p>
-      </div>
-    </div>
-  </div>
-</section>
+  <div class="form-card">
+    <form id="shipmentForm">
 
-<section>
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">How it works</div>
-      <h2>Three Simple Steps</h2>
-    </div>
-    <div class="steps">
-      <div class="step">
-        <div class="num">1</div>
-        <h3>Send an Enquiry</h3>
-        <p>Provide the sender, recipient and package information.</p>
-      </div>
-      <div class="step">
-        <div class="num">2</div>
-        <h3>Confirm the Details</h3>
-        <p>Review the service, charges and terms before confirming a booking.</p>
-      </div>
-      <div class="step">
-        <div class="num">3</div>
-        <h3>Track Your Shipment</h3>
-        <p>Use your assigned tracking number to check available updates.</p>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="pale" id="booking">
-  <div class="wrap">
-    <div class="head">
-      <div class="eyebrow">Shipment enquiry</div>
-      <h2>Request a Shipping Quote</h2>
-      <p>Complete the form below. Submitting this form is an enquiry, not confirmation that a shipment has been accepted or dispatched.</p>
-    </div>
-
-    <form class="form-card" id="shipmentForm">
       <h3>1. Sender Information</h3>
       <div class="form-grid">
         <div class="field">
@@ -472,16 +301,16 @@ footer {
           <input id="senderEmail" type="email">
         </div>
         <div class="field">
-          <label for="senderCountry">Country *</label>
-          <input id="senderCountry" required>
+          <label for="senderCountry">Country</label>
+          <input id="senderCountry">
         </div>
         <div class="field">
-          <label for="senderCity">State / City *</label>
-          <input id="senderCity" required>
+          <label for="senderCity">State / City</label>
+          <input id="senderCity">
         </div>
         <div class="field full">
-          <label for="senderAddress">Full pickup address *</label>
-          <textarea id="senderAddress" required></textarea>
+          <label for="senderAddress">Full pickup address</label>
+          <textarea id="senderAddress"></textarea>
         </div>
       </div>
 
@@ -500,16 +329,16 @@ footer {
           <input id="recipientEmail" type="email">
         </div>
         <div class="field">
-          <label for="destinationCountry">Destination country *</label>
-          <input id="destinationCountry" required>
+          <label for="destinationCountry">Destination country</label>
+          <input id="destinationCountry">
         </div>
         <div class="field">
-          <label for="destinationCity">State / City *</label>
-          <input id="destinationCity" required>
+          <label for="destinationCity">State / City</label>
+          <input id="destinationCity">
         </div>
         <div class="field full">
-          <label for="recipientAddress">Full delivery address *</label>
-          <textarea id="recipientAddress" required></textarea>
+          <label for="recipientAddress">Full delivery address</label>
+          <textarea id="recipientAddress"></textarea>
         </div>
       </div>
 
@@ -527,194 +356,275 @@ footer {
             <option>Clothing</option>
             <option>Electronics</option>
             <option>Personal items</option>
-            <option>Commercial goods</option>
+            <option>Food items</option>
+            <option>Business goods</option>
             <option>Other</option>
           </select>
         </div>
         <div class="field">
-          <label for="packageCount">Number of packages *</label>
-          <input id="packageCount" type="number" min="1" value="1" required>
+          <label for="numberPackages">Number of packages *</label>
+          <input id="numberPackages" type="number" min="1" value="1" required>
         </div>
         <div class="field">
-          <label for="packageWeight">Weight (kg)</label>
-          <input id="packageWeight" type="number" min="0" step="0.01">
+          <label for="weightKg">Weight (kg)</label>
+          <input id="weightKg" type="number" min="0" step="0.01">
         </div>
         <div class="field">
-          <label for="packageDimensions">Dimensions</label>
-          <input id="packageDimensions" placeholder="Length × Width × Height">
+          <label for="dimensions">Package dimensions</label>
+          <input id="dimensions" placeholder="Length × Width × Height">
         </div>
-        <div class="field">
+        <div class="field full">
           <label for="shippingMethod">Preferred shipping method</label>
           <select id="shippingMethod">
             <option value="">Select method</option>
-            <option>Express</option>
-            <option>Standard</option>
-            <option>Economy</option>
+            <option>Air freight</option>
+            <option>Sea freight</option>
+            <option>Road transport</option>
+            <option>Express delivery</option>
+            <option>Standard delivery</option>
           </select>
         </div>
       </div>
 
       <h3>4. Confirmation</h3>
+      <div class="notice">
+        Submitting this form creates a shipment enquiry. It does not
+        confirm a booking, dispatch, delivery date or payment.
+        The company must review and confirm the details.
+      </div>
       <label class="checkline">
         <input type="checkbox" id="senderConfirmation" required>
         <span>I confirm that the information I have provided is accurate.</span>
       </label>
       <label class="checkline">
         <input type="checkbox" id="termsAccepted" required>
-        <span>I agree that this is a shipping enquiry and that final charges and service terms must be confirmed before booking.</span>
+        <span>I agree that my information may be used to process this shipment enquiry.</span>
       </label>
 
-      <div class="form-message" id="formMessage" role="status"></div>
-      <button class="btn" id="submitButton" type="submit">Submit Shipment Enquiry</button>
+      <button class="btn" id="submitShipment" type="submit">
+        Submit Shipment Enquiry
+      </button>
+      <div id="shipmentMessage" class="status-message" role="status"></div>
     </form>
   </div>
 </section>
 
-<section id="about">
-  <div class="wrap about">
-    <div>
-      <div class="eyebrow">About us</div>
-      <h2>Connecting People and Businesses</h2>
-      <p>
-        Elite Global Courier provides courier and logistics enquiry support
-        for individuals and businesses. Our aim is to make shipping
-        communication clear, organised and straightforward.
-      </p>
-    </div>
-    <div class="promise">
-      <h2>Our Commitment</h2>
-      <p>
-        Fast · Secure · Reliable. We value clear information, responsible
-        package handling and transparent communication.
-      </p>
-    </div>
+<section class="tracking" id="tracking">
+  <div class="section-title">
+    <div class="eyebrow">Shipment Updates</div>
+    <h2>Track Your Shipment</h2>
+    <p>Enter the tracking number provided after your enquiry is reviewed.</p>
+  </div>
+  <div class="track-card">
+    <form id="trackForm">
+      <div class="field">
+        <label for="trackCode">Tracking number</label>
+        <input id="trackCode" placeholder="Example: EGC-XXXXXXXXXXXX" required>
+      </div>
+      <button class="btn" type="submit" style="margin-top:13px;">Track Now</button>
+    </form>
+    <div id="trackResult" aria-live="polite"></div>
   </div>
 </section>
 
-<section class="contact" id="contact">
-  <div class="wrap">
-    <div class="eyebrow">Get in touch</div>
-    <h2>Need Shipping Assistance?</h2>
-    <p>Submit a shipment enquiry and our team can follow up with you.</p>
-    <a class="btn" href="#booking">Make an Enquiry</a>
+<section id="contact">
+  <div class="section-title">
+    <div class="eyebrow">Get in Touch</div>
+    <h2>Contact Elite Global Courier</h2>
+    <p>For enquiries about a shipment, please use the shipment form above.</p>
   </div>
 </section>
 </main>
 
 <footer>
-  <div class="wrap foot">
-    <span>©️ <span id="year"></span> Elite Global Courier. All rights reserved.</span>
-    <span>Fast · Secure · Reliable</span>
-  </div>
+  <strong>ELITE GLOBAL COURIER</strong>
+  <p>Fast • Secure • Reliable</p>
+  <p>Connecting the World, Delivering Your Dreams.</p>
+  <p>©️ <span id="year"></span> Elite Global Courier. All rights reserved.</p>
+  <p>This website is for courier enquiries and shipment updates. It does not represent a government, embassy or diplomatic agency.</p>
 </footer>
 
+<!-- Load Supabase first, then your project configuration -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
 
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
-function showMessage(element, message) {
+const shipmentForm = document.getElementById("shipmentForm");
+const shipmentMessage = document.getElementById("shipmentMessage");
+const submitButton = document.getElementById("submitShipment");
+const trackForm = document.getElementById("trackForm");
+const trackResult = document.getElementById("trackResult");
+
+function showMessage(element, message, type) {
+  element.className = "status-message " + type;
   element.textContent = message;
-  element.style.display = "block";
 }
 
-function getSupabaseClient() {
-  if (typeof supabaseClient === "undefined") {
-    throw new Error("The website database connection is not configured. Please try again later.");
-  }
-  return supabaseClient;
+function getValue(id) {
+  return document.getElementById(id).value.trim();
 }
 
-/* Shipment tracking */
-document.getElementById("trackForm").addEventListener("submit", async function(event) {
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(char) {
+    return {
+      "&": "&amp;",
+      "<": "&lt;",
+      ">": "&gt;",
+      '"': "&quot;",
+      "'": "&#039;"
+    }[char];
+  });
+}
+
+shipmentForm.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  const button = document.getElementById("trackButton");
-  const result = document.getElementById("trackResult");
-  const trackingNumber = document.getElementById("trackCode").value.trim();
+  if (!window.supabase || !window.supabaseClient) {
+    showMessage(shipmentMessage,
+      "Connection error. Please check config.js and reload the website.",
+      "error");
+    return;
+  }
 
-  if (!trackingNumber) return;
-
-  button.disabled = true;
-  button.textContent = "Checking...";
-  showMessage(result, "Checking shipment information...");
+  submitButton.disabled = true;
+  submitButton.textContent = "Submitting...";
 
   try {
-    const client = getSupabaseClient();
-    const { data, error } = await client.rpc("track_shipment", {
+    const weightValue = getValue("weightKg");
+
+    const enquiry = {
+      p_sender_full_name: getValue("senderName"),
+      p_sender_phone: getValue("senderPhone"),
+      p_sender_email: getValue("senderEmail") || null,
+      p_sender_country: getValue("senderCountry") || null,
+      p_sender_state_city: getValue("senderCity") || null,
+      p_sender_address: getValue("senderAddress") || null,
+
+      p_recipient_full_name: getValue("recipientName"),
+      p_recipient_phone: getValue("recipientPhone"),
+      p_recipient_email: getValue("recipientEmail") || null,
+      p_destination_country: getValue("destinationCountry") || null,
+      p_destination_state_city: getValue("destinationCity") || null,
+      p_recipient_address: getValue("recipientAddress") || null,
+
+      p_package_description: getValue("packageDescription"),
+      p_package_category: getValue("packageCategory"),
+      p_number_of_packages: Number(getValue("numberPackages")),
+      p_weight_kg: weightValue ? Number(weightValue) : null,
+      p_dimensions: getValue("dimensions") || null,
+      p_shipping_method: getValue("shippingMethod") || null,
+
+      p_sender_confirmation: document.getElementById("senderConfirmation").checked,
+      p_shipping_terms_accepted: document.getElementById("termsAccepted").checked
+    };
+
+    const { data, error } = await supabaseClient.rpc(
+      "submit_shipment_enquiry",
+      enquiry
+    );
+
+    if (error) throw error;
+
+    const trackingNumber = String(data || "");
+
+    if (!trackingNumber) {
+      throw new Error("The server did not return a tracking number.");
+    }
+
+    shipmentMessage.className = "status-message success";
+    shipmentMessage.innerHTML =
+      "Your shipment enquiry has been submitted successfully.<br>" +
+      "Your tracking number is: <strong>" +
+      escapeHTML(trackingNumber) +
+      "</strong><br>Please save this number. Your shipment is not confirmed as dispatched.";
+
+    shipmentForm.reset();
+    document.getElementById("numberPackages").value = "1";
+
+  } catch (error) {
+    console.error(error);
+    showMessage(shipmentMessage,
+      error.message || "Something went wrong. Please try again.",
+      "error");
+  } finally {
+    submitButton.disabled = false;
+    submitButton.textContent = "Submit Shipment Enquiry";
+  }
+});
+
+trackForm.addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const trackingNumber = getValue("trackCode");
+
+  if (!window.supabase || !window.supabaseClient) {
+    trackResult.innerHTML =
+      '<p class="status-message error">Connection error. Please check config.js.</p>';
+    return;
+  }
+
+  trackResult.innerHTML = "<p>Searching for your shipment...</p>";
+
+  try {
+    const { data, error } = await supabaseClient.rpc("track_shipment", {
       p_tracking_number: trackingNumber
     });
 
     if (error) throw error;
 
     if (!data || data.length === 0) {
-      showMessage(result, "No shipment was found for that tracking number. Please check it and try again.");
+      trackResult.innerHTML =
+        '<p class="status-message error">No shipment was found with that tracking number. Please check it and try again.</p>';
       return;
     }
 
     const shipment = data[0];
+
     let html = `
-      <strong>Tracking number:</strong> ${escapeHTML(shipment.tracking_number)}<br>
-      <strong>Status:</strong> ${escapeHTML(shipment.shipment_status || "Pending")}<br>
-      <strong>Current location:</strong> ${escapeHTML(shipment.current_location || "Not yet updated")}<br>
-      <strong>Dispatch date:</strong> ${escapeHTML(shipment.dispatch_date || "Not available")}<br>
-      <strong>Estimated delivery:</strong> ${escapeHTML(shipment.estimated_delivery_date || "Not available")}
+      <div class="track-row"><strong>Tracking number:</strong> ${escapeHTML(shipment.tracking_number)}</div>
+      <div class="track-row"><strong>Shipment status:</strong> ${escapeHTML(shipment.shipment_status || "Pending")}</div>
+      <div class="track-row"><strong>Current location:</strong> ${escapeHTML(shipment.current_location || "Not yet updated")}</div>
+      <div class="track-row"><strong>Dispatch date:</strong> ${escapeHTML(shipment.dispatch_date || "Not yet available")}</div>
+      <div class="track-row"><strong>Estimated delivery:</strong> ${escapeHTML(shipment.estimated_delivery_date || "Not yet available")}</div>
+      <div class="track-row"><strong>Actual delivery:</strong> ${escapeHTML(shipment.actual_delivery_date || "Not yet delivered")}</div>
+      <div class="track-history"><h3>Shipment History</h3>
     `;
 
-    if (shipment.update_status) {
-      html += `<hr><strong>Latest update:</strong> ${escapeHTML(shipment.update_status)}`;
-      if (shipment.update_location) {
-        html += `<br><strong>Update location:</strong> ${escapeHTML(shipment.update_location)}`;
-      }
-      if (shipment.update_description) {
-        html += `<br>${escapeHTML(shipment.update_description)}`;
-      }
-      if (shipment.update_time) {
-        html += `<br><small>${escapeHTML(shipment.update_time)}</small>`;
-      }
+    const updates = data.filter(item => item.update_status || item.update_description);
+
+    if (updates.length === 0) {
+      html += "<p>No tracking updates have been added yet.</p>";
+    } else {
+      updates.forEach(function(item) {
+        const date = item.update_time
+          ? new Date(item.update_time).toLocaleString()
+          : "Date unavailable";
+
+        html += `
+          <div class="track-history-item">
+            <strong>${escapeHTML(item.update_status || "Update")}</strong><br>
+            ${escapeHTML(item.update_location || "Location not provided")}<br>
+            ${escapeHTML(item.update_description || "")}<br>
+            <small>${escapeHTML(date)}</small>
+          </div>
+        `;
+      });
     }
 
-    result.innerHTML = html;
-    result.style.display = "block";
+    html += "</div>";
+    trackResult.innerHTML = html;
 
   } catch (error) {
-    showMessage(result, "Tracking is temporarily unavailable. Please try again later.");
-    console.error("Tracking error:", error);
-  } finally {
-    button.disabled = false;
-    button.textContent = "Check Status";
+    console.error(error);
+    trackResult.innerHTML =
+      '<p class="status-message error">' +
+      escapeHTML(error.message || "Unable to retrieve tracking information.") +
+      "</p>";
   }
 });
+</script>
 
-/* Prevent HTML from being inserted from database text */
-function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(character) {
-    return {
-      "&":"&amp;",
-      "<":"&lt;",
-      ">":"&gt;",
-      '"':"&quot;",
-      "'":"&#039;"
-    }[character];
-  });
-}
-
-/* Shipment enquiry submission */
-document.getElementById("shipmentForm").addEventListener("submit", async function(event) {
-  event.preventDefault();
-
-  const button = document.getElementById("submitButton");
-  const message = document.getElementById("formMessage");
-
-  button.disabled = true;
-  button.textContent = "Submitting...";
-  message.style.display = "none";
-
-  const value = id => document.getElementById(id).value.trim();
-
-  const enquiry = {
-    p_sender_full_name: value("senderName"),
-    p_sender_phone: value("senderPhone"),
-    p_sender_email: value("senderEmail"),
-    p_sender_country: value("senderCountr
+</body>
+</html>
