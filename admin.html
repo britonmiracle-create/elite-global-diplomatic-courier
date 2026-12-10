@@ -46,6 +46,19 @@ body *{visibility:hidden}
 <div id="message" class="hidden"></div>
 
 <section id="login" class="card">
+  <h3>Administrator Login</h3>
+  <p class="small">Sign in with your authorized administrator account.</p>
+
+  <label for="email">Email address</label>
+  <input id="email" type="email" placeholder="Admin email">
+
+  <label for="password">Password</label>
+  <input id="password" type="password" placeholder="Password">
+
+  <button type="button" class="gold" onclick="loginAdmin()">
+    Sign In
+  </button>
+</section>
 <button class="gold" onclick="alert('Supabase library: '+typeof window.supabase+' | Client: '+typeof window.supabaseClient)">Sign In</button>
 <label>Email address</label>
 <input id="email" type="email" placeholder="Admin email">
