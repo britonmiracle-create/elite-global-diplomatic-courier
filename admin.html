@@ -569,7 +569,10 @@ document.getElementById("receipt").style.display="block";
 document.getElementById("receipt").scrollIntoView();
 }
 
-document.getElementById("loginButton").addEventListener("click",loginAdmin);
+document.getElementById("loginButton").onclick = function(){
+  alert("Login button is responding!");
+  loginAdmin();
+};
 
 if(!client){
 message("Supabase did not load. Check config.js and the Supabase CDN.");
