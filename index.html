@@ -1,56 +1,720 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="Elite Global Courier — fast, secure and reliable courier enquiries.">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="description" content="Elite Global Courier — fast, secure and reliable courier services.">
 <title>Elite Global Courier | Connecting the World</title>
+
 <style>
-:root{--navy:#071d49;--blue:#0758ad;--gold:#d7a51e;--ink:#10213f;--muted:#64748b;--pale:#f4f7fc}
-*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;font-family:Arial,Helvetica,sans-serif;color:var(--ink);background:#fff;line-height:1.6}
-.wrap{width:min(1120px,92%);margin:auto}a{text-decoration:none;color:inherit}
-header{background:var(--navy);color:#fff;position:sticky;top:0;z-index:10;box-shadow:0 3px 18px #06163835}
-.nav{min-height:76px;display:flex;align-items:center;justify-content:space-between;gap:20px}
-.brand{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.7px}.brand-mark{width:42px;height:42px;border:2px solid var(--gold);border-radius:50%;display:grid;place-items:center;color:var(--gold);font-size:15px}
-.brand small{display:block;font-size:10px;letter-spacing:2px;color:#dce6f8}
-nav{display:flex;gap:25px;font-size:14px}nav a:hover{color:var(--gold)}
-.btn{display:inline-block;border:0;border-radius:5px;padding:13px 20px;background:var(--gold);color:var(--navy);font-weight:800;cursor:pointer}
-.btn-outline{background:transparent;color:#fff;border:1px solid #ffffff80;margin-left:8px}
-.notice{background:#fff8e6;border-block:1px solid #f1dfae;color:#6d5311;font-size:12px;padding:10px 0}
-.hero{background:linear-gradient(135deg,#06183a,#0b3474);color:#fff;padding:62px 0 70px;position:relative;overflow:hidden}
-.hero:before{content:"";position:absolute;inset:0;background:radial-gradient(circle at 85% 20%,#1a66b455,transparent 34%);pointer-events:none}
-.hero-grid{position:relative;display:grid;grid-template-columns:1fr 1fr;gap:42px;align-items:center}
-.eyebrow{color:var(--gold);font-size:12px;letter-spacing:2px;text-transform:uppercase;font-weight:800}
-h1{font-size:clamp(38px,5vw,58px);line-height:1.08;margin:14px 0 18px}.hero p{color:#dce7f7;max-width:540px}
-.hero-art{width:100%;border-radius:14px;border:3px solid #d8ad3b;box-shadow:0 20px 45px #0005;display:block}
-.track-card{margin-top:28px;background:#fff;color:var(--ink);border-radius:10px;padding:22px;box-shadow:0 12px 35px #00102b45}
-.track-card h2{margin:0 0 6px;font-size:21px}.track-card p{color:var(--muted);font-size:13px;margin:0 0 14px}
-.track-row{display:flex;gap:9px}input{min-width:0;flex:1;padding:13px;border:1px solid #cbd5e1;border-radius:5px;font-size:15px}
-.result{display:none;margin-top:12px;padding:12px;background:#fff7e4;border-radius:6px;font-size:13px;color:#684e10}
-section{padding:68px 0}.head{text-align:center;max-width:690px;margin:0 auto 35px}.head h2{font-size:32px;margin:7px 0}.head p{color:var(--muted);margin:0}
-.features{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}.feature{padding:22px 16px;border:1px solid #e4e9f1;border-radius:9px;text-align:center;background:#fff}
-.icon{font-size:29px}.feature h3{font-size:16px;margin:8px 0 4px}.feature p{font-size:13px;color:var(--muted);margin:0}
-.pale{background:var(--pale)}.services{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}.service{background:#fff;padding:24px;border-radius:9px;border:1px solid #e5eaf2}.service h3{margin:8px 0}.service p{font-size:14px;color:var(--muted);margin:0}
-.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:20px}.step{padding:22px;border-radius:9px;background:#f6f8fc}.num{display:grid;place-items:center;width:36px;height:36px;border-radius:50%;background:var(--navy);color:var(--gold);font-weight:900}
-.about{display:grid;grid-template-columns:1fr 1fr;gap:36px;align-items:center}.promise{background:var(--navy);color:#fff;padding:30px;border-radius:10px}.promise p{color:#d9e3f2}
-.contact{background:var(--navy);color:#fff;text-align:center}.contact p{color:#d9e3f2}footer{background:#04122d;color:#d2dced;padding:23px 0;font-size:12px}.foot{display:flex;justify-content:space-between;gap:15px;flex-wrap:wrap}
-@media(max-width:760px){nav{display:none}.hero-grid,.about{grid-template-columns:1fr}.features{grid-template-columns:repeat(2,1fr)}.services,.steps{grid-template-columns:1fr}.hero{padding:48px 0}section{padding:52px 0}.track-row{flex-direction:column}.btn-outline{margin:8px 0 0}}
+:root {
+  --navy:#071d49;
+  --blue:#0758ad;
+  --gold:#d7a51e;
+  --ink:#10213f;
+  --muted:#64748b;
+  --pale:#f4f7fc;
+}
+* {box-sizing:border-box}
+html {scroll-behavior:smooth}
+body {
+  margin:0;
+  font-family:Arial,Helvetica,sans-serif;
+  color:var(--ink);
+  line-height:1.6;
+}
+.wrap {width:min(1120px,92%);margin:auto}
+a {text-decoration:none;color:inherit}
+header {
+  background:var(--navy);
+  color:white;
+  position:sticky;
+  top:0;
+  z-index:10;
+  box-shadow:0 3px 18px #06163835;
+}
+.nav {
+  min-height:76px;
+  display:flex;
+  align-items:center;
+  justify-content:space-between;
+  gap:20px;
+}
+.brand {
+  display:flex;
+  align-items:center;
+  gap:10px;
+  font-weight:900;
+  letter-spacing:.7px;
+}
+.brand-mark {
+  width:42px;height:42px;
+  border:2px solid var(--gold);
+  border-radius:50%;
+  display:grid;
+  place-items:center;
+  color:var(--gold);
+}
+.brand small {
+  display:block;
+  font-size:10px;
+  letter-spacing:2px;
+  color:#dce6f8;
+}
+nav {display:flex;gap:22px;font-size:14px}
+nav a:hover {color:var(--gold)}
+.btn {
+  display:inline-block;
+  border:0;
+  border-radius:5px;
+  padding:13px 20px;
+  background:var(--gold);
+  color:var(--navy);
+  font-weight:800;
+  cursor:pointer;
+}
+.btn:disabled {opacity:.6;cursor:not-allowed}
+.btn-outline {
+  background:transparent;
+  color:white;
+  border:1px solid #ffffff80;
+  margin-left:8px;
+}
+.notice {
+  background:#fff8e6;
+  border-block:1px solid #f1dfae;
+  color:#6d5311;
+  font-size:12px;
+  padding:10px 0;
+}
+.hero {
+  background:linear-gradient(135deg,#06183a,#0b3474);
+  color:white;
+  padding:65px 0;
+}
+.hero-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:42px;
+  align-items:center;
+}
+.eyebrow {
+  color:var(--gold);
+  font-size:12px;
+  letter-spacing:2px;
+  text-transform:uppercase;
+  font-weight:800;
+}
+h1 {
+  font-size:clamp(38px,5vw,58px);
+  line-height:1.08;
+  margin:14px 0 18px;
+}
+.hero p {color:#dce7f7}
+.hero-art {
+  min-height:300px;
+  border:3px solid var(--gold);
+  border-radius:14px;
+  background:linear-gradient(145deg,#0d4386,#061632);
+  display:grid;
+  place-items:center;
+  text-align:center;
+  padding:25px;
+  box-shadow:0 20px 45px #0005;
+}
+.hero-art strong {
+  color:var(--gold);
+  display:block;
+  font-size:clamp(30px,5vw,48px);
+}
+.hero-art span {color:white;letter-spacing:3px}
+.track-card {
+  margin-top:28px;
+  background:white;
+  color:var(--ink);
+  border-radius:10px;
+  padding:22px;
+  box-shadow:0 12px 35px #00102b45;
+}
+.track-card h2 {margin:0 0 6px;font-size:21px}
+.track-card p {color:var(--muted);font-size:13px}
+.track-row {display:flex;gap:9px}
+input,select,textarea {
+  width:100%;
+  min-width:0;
+  padding:12px;
+  border:1px solid #cbd5e1;
+  border-radius:5px;
+  font:inherit;
+  background:white;
+}
+.result {
+  display:none;
+  margin-top:12px;
+  padding:12px;
+  background:#fff7e4;
+  border-radius:6px;
+  font-size:13px;
+  color:#684e10;
+}
+section {padding:68px 0}
+.head {
+  text-align:center;
+  max-width:690px;
+  margin:0 auto 35px;
+}
+.head h2 {font-size:32px;margin:7px 0}
+.head p {color:var(--muted)}
+.features {
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:16px;
+}
+.feature {
+  padding:22px 16px;
+  border:1px solid #e4e9f1;
+  border-radius:9px;
+  text-align:center;
+}
+.icon {font-size:29px}
+.feature h3 {font-size:16px;margin:8px 0 4px}
+.feature p,.service p {font-size:13px;color:var(--muted)}
+.pale {background:var(--pale)}
+.services {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:18px;
+}
+.service {
+  background:white;
+  padding:24px;
+  border-radius:9px;
+  border:1px solid #e5eaf2;
+}
+.service h3 {margin:8px 0}
+.steps {
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:20px;
+}
+.step {padding:22px;border-radius:9px;background:#f6f8fc}
+.num {
+  display:grid;
+  place-items:center;
+  width:36px;height:36px;
+  border-radius:50%;
+  background:var(--navy);
+  color:var(--gold);
+  font-weight:900;
+}
+.about {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:36px;
+  align-items:center;
+}
+.promise {
+  background:var(--navy);
+  color:white;
+  padding:30px;
+  border-radius:10px;
+}
+.promise p {color:#d9e3f2}
+.form-card {
+  max-width:850px;
+  margin:auto;
+  background:white;
+  padding:26px;
+  border:1px solid #e5eaf2;
+  border-radius:10px;
+  box-shadow:0 8px 28px #10213f10;
+}
+.form-grid {
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:15px;
+}
+.form-card h3 {
+  color:var(--navy);
+  border-bottom:1px solid #e5eaf2;
+  padding-bottom:8px;
+  margin-top:24px;
+}
+.field label {
+  display:block;
+  font-size:13px;
+  font-weight:700;
+  margin-bottom:5px;
+}
+.field.full {grid-column:1/-1}
+.field textarea {min-height:90px;resize:vertical}
+.checkline {
+  display:flex;
+  gap:10px;
+  align-items:flex-start;
+  margin:15px 0;
+  font-size:13px;
+}
+.checkline input {width:auto;margin-top:5px}
+.form-message {
+  display:none;
+  padding:12px;
+  margin:15px 0;
+  border-radius:6px;
+  background:#eef6ff;
+  color:var(--navy);
+}
+.contact {
+  background:var(--navy);
+  color:white;
+  text-align:center;
+}
+.contact p {color:#d9e3f2}
+footer {
+  background:#04122d;
+  color:#d2dced;
+  padding:23px 0;
+  font-size:12px;
+}
+.foot {
+  display:flex;
+  justify-content:space-between;
+  gap:15px;
+  flex-wrap:wrap;
+}
+@media(max-width:760px) {
+  nav {display:none}
+  .hero-grid,.about {grid-template-columns:1fr}
+  .features {grid-template-columns:repeat(2,1fr)}
+  .services,.steps {grid-template-columns:1fr}
+  .hero {padding:48px 0}
+  section {padding:52px 0}
+  .track-row {flex-direction:column}
+  .btn-outline {margin:8px 0 0}
+  .form-grid {grid-template-columns:1fr}
+}
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav">
-<a class="brand" href="#"><span class="brand-mark">EGC</span><span>ELITE GLOBAL<small>COURIER & LOGISTICS</small></span></a>
-<nav><a href="#services">Services</a><a href="#tracking">Track Shipment</a><a href="#about">About Us</a><a href="#contact">Contact</a></nav>
-<a class="btn" href="#contact">Contact Us</a>
-</div></header>
-<div class="notice"><div class="wrap"><strong>Service transparency:</strong> Elite Global Courier is an independent courier brand, not a government agency, embassy, or diplomatic mission.</div></div>
-<main>
-<section class="hero"><div class="wrap hero-grid">
-<div><div class="eyebrow">Fast · Secure · Reliable</div><h1>Connecting the World,<br><span style="color:#e3b331">Delivering Your Dreams.</span></h1>
-<p>Courier and logistics support for individuals and businesses. Enquire about domestic and international shipping with clear service information and documented terms.</p>
-<a class="btn" href="#services">Explore Services</a><a class="btn btn-outline" href="#tracking">Track Shipment</a>
-<div class="track-card" id="tracking"><h2>Track your shipment</h2><p>Enter the reference supplied for your actual carrier booking.</p>
-<form id="trackForm"><div class="track-row"><input id="trackCode" required placeholder="Enter tracking reference" aria-label="Tracking reference"><button class="btn">Check Status</button></div></form>
-<div class="result" id="trackResult" role="status"></div><p style="margin:10px 0 0;font-size:11px">Live carrier tracking has not yet been connected to this website.</p></div>
+<header>
+  <div class="wrap nav">
+    <a class="brand" href="#">
+      <span class="brand-mark">EGC</span>
+      <span>ELITE GLOBAL<small>COURIER & LOGISTICS</small></span>
+    </a>
+    <nav>
+      <a href="#services">Services</a>
+      <a href="#tracking">Track Shipment</a>
+      <a href="#booking">Book Shipment</a>
+      <a href="#about">About Us</a>
+      <a href="#contact">Contact</a>
+    </nav>
+    <a class="btn" href="#booking">Book Shipment</a>
+  </div>
+</header>
+
+<div class="notice">
+  <div class="wrap">
+    <strong>Service transparency:</strong>
+    Elite Global Courier is an independent courier brand, not a government agency, embassy, or diplomatic mission.
+  </div>
 </div>
-<div><img class="hero-art" src="data:image/jpeg;base64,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
-       
+
+<main>
+<section class="hero">
+  <div class="wrap hero-grid">
+    <div>
+      <div class="eyebrow">Fast · Secure · Reliable</div>
+      <h1>Connecting the World,<br>
+        <span style="color:#e3b331">Delivering Your Dreams.</span>
+      </h1>
+      <p>
+        Courier and logistics support for individuals and businesses.
+        Enquire about domestic and international shipping with clear
+        service information and documented terms.
+      </p>
+      <a class="btn" href="#services">Explore Services</a>
+      <a class="btn btn-outline" href="#tracking">Track Shipment</a>
+
+      <div class="track-card" id="tracking">
+        <h2>Track your shipment</h2>
+        <p>Enter the tracking number provided for your shipment.</p>
+        <form id="trackForm">
+          <div class="track-row">
+            <input id="trackCode" required
+              placeholder="Enter tracking number"
+              aria-label="Tracking number">
+            <button class="btn" id="trackButton">Check Status</button>
+          </div>
+        </form>
+        <div class="result" id="trackResult" role="status"></div>
+      </div>
+    </div>
+
+    <div class="hero-art">
+      <div>
+        <strong>ELITE GLOBAL</strong>
+        <span>COURIER & LOGISTICS</span>
+        <p>Fast · Secure · Reliable</p>
+        <div style="font-size:70px">✈️ 📦 🌍</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Why choose us</div>
+      <h2>Moving What Matters</h2>
+      <p>Clear communication and dependable support throughout the shipping process.</p>
+    </div>
+    <div class="features">
+      <div class="feature">
+        <div class="icon">🌍</div>
+        <h3>Global Reach</h3>
+        <p>Shipping enquiries for destinations around the world.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🔒</div>
+        <h3>Careful Handling</h3>
+        <p>Package information and handling requirements recorded clearly.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">📦</div>
+        <h3>Shipment Support</h3>
+        <p>Assistance with shipment enquiries and delivery updates.</p>
+      </div>
+      <div class="feature">
+        <div class="icon">🤝</div>
+        <h3>Customer Service</h3>
+        <p>Helpful communication from enquiry through delivery.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pale" id="services">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Our services</div>
+      <h2>Courier Solutions</h2>
+      <p>Choose the service that best suits your shipping needs.</p>
+    </div>
+    <div class="services">
+      <div class="service">
+        <div class="icon">✈️</div>
+        <h3>International Shipping</h3>
+        <p>Enquire about sending packages between countries.</p>
+      </div>
+      <div class="service">
+        <div class="icon">🚚</div>
+        <h3>Domestic Delivery</h3>
+        <p>Enquire about package collection and delivery within a country.</p>
+      </div>
+      <div class="service">
+        <div class="icon">🏢</div>
+        <h3>Business Logistics</h3>
+        <p>Shipping support for businesses and regular senders.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">How it works</div>
+      <h2>Three Simple Steps</h2>
+    </div>
+    <div class="steps">
+      <div class="step">
+        <div class="num">1</div>
+        <h3>Send an Enquiry</h3>
+        <p>Provide the sender, recipient and package information.</p>
+      </div>
+      <div class="step">
+        <div class="num">2</div>
+        <h3>Confirm the Details</h3>
+        <p>Review the service, charges and terms before confirming a booking.</p>
+      </div>
+      <div class="step">
+        <div class="num">3</div>
+        <h3>Track Your Shipment</h3>
+        <p>Use your assigned tracking number to check available updates.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="pale" id="booking">
+  <div class="wrap">
+    <div class="head">
+      <div class="eyebrow">Shipment enquiry</div>
+      <h2>Request a Shipping Quote</h2>
+      <p>Complete the form below. Submitting this form is an enquiry, not confirmation that a shipment has been accepted or dispatched.</p>
+    </div>
+
+    <form class="form-card" id="shipmentForm">
+      <h3>1. Sender Information</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="senderName">Sender's full name *</label>
+          <input id="senderName" required>
+        </div>
+        <div class="field">
+          <label for="senderPhone">Phone number *</label>
+          <input id="senderPhone" type="tel" required>
+        </div>
+        <div class="field">
+          <label for="senderEmail">Email address</label>
+          <input id="senderEmail" type="email">
+        </div>
+        <div class="field">
+          <label for="senderCountry">Country *</label>
+          <input id="senderCountry" required>
+        </div>
+        <div class="field">
+          <label for="senderCity">State / City *</label>
+          <input id="senderCity" required>
+        </div>
+        <div class="field full">
+          <label for="senderAddress">Full pickup address *</label>
+          <textarea id="senderAddress" required></textarea>
+        </div>
+      </div>
+
+      <h3>2. Recipient Information</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="recipientName">Recipient's full name *</label>
+          <input id="recipientName" required>
+        </div>
+        <div class="field">
+          <label for="recipientPhone">Phone number *</label>
+          <input id="recipientPhone" type="tel" required>
+        </div>
+        <div class="field">
+          <label for="recipientEmail">Email address</label>
+          <input id="recipientEmail" type="email">
+        </div>
+        <div class="field">
+          <label for="destinationCountry">Destination country *</label>
+          <input id="destinationCountry" required>
+        </div>
+        <div class="field">
+          <label for="destinationCity">State / City *</label>
+          <input id="destinationCity" required>
+        </div>
+        <div class="field full">
+          <label for="recipientAddress">Full delivery address *</label>
+          <textarea id="recipientAddress" required></textarea>
+        </div>
+      </div>
+
+      <h3>3. Package Information</h3>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="packageDescription">Package description *</label>
+          <textarea id="packageDescription" required></textarea>
+        </div>
+        <div class="field">
+          <label for="packageCategory">Package category *</label>
+          <select id="packageCategory" required>
+            <option value="">Select category</option>
+            <option>Documents</option>
+            <option>Clothing</option>
+            <option>Electronics</option>
+            <option>Personal items</option>
+            <option>Commercial goods</option>
+            <option>Other</option>
+          </select>
+        </div>
+        <div class="field">
+          <label for="packageCount">Number of packages *</label>
+          <input id="packageCount" type="number" min="1" value="1" required>
+        </div>
+        <div class="field">
+          <label for="packageWeight">Weight (kg)</label>
+          <input id="packageWeight" type="number" min="0" step="0.01">
+        </div>
+        <div class="field">
+          <label for="packageDimensions">Dimensions</label>
+          <input id="packageDimensions" placeholder="Length × Width × Height">
+        </div>
+        <div class="field">
+          <label for="shippingMethod">Preferred shipping method</label>
+          <select id="shippingMethod">
+            <option value="">Select method</option>
+            <option>Express</option>
+            <option>Standard</option>
+            <option>Economy</option>
+          </select>
+        </div>
+      </div>
+
+      <h3>4. Confirmation</h3>
+      <label class="checkline">
+        <input type="checkbox" id="senderConfirmation" required>
+        <span>I confirm that the information I have provided is accurate.</span>
+      </label>
+      <label class="checkline">
+        <input type="checkbox" id="termsAccepted" required>
+        <span>I agree that this is a shipping enquiry and that final charges and service terms must be confirmed before booking.</span>
+      </label>
+
+      <div class="form-message" id="formMessage" role="status"></div>
+      <button class="btn" id="submitButton" type="submit">Submit Shipment Enquiry</button>
+    </form>
+  </div>
+</section>
+
+<section id="about">
+  <div class="wrap about">
+    <div>
+      <div class="eyebrow">About us</div>
+      <h2>Connecting People and Businesses</h2>
+      <p>
+        Elite Global Courier provides courier and logistics enquiry support
+        for individuals and businesses. Our aim is to make shipping
+        communication clear, organised and straightforward.
+      </p>
+    </div>
+    <div class="promise">
+      <h2>Our Commitment</h2>
+      <p>
+        Fast · Secure · Reliable. We value clear information, responsible
+        package handling and transparent communication.
+      </p>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <div class="wrap">
+    <div class="eyebrow">Get in touch</div>
+    <h2>Need Shipping Assistance?</h2>
+    <p>Submit a shipment enquiry and our team can follow up with you.</p>
+    <a class="btn" href="#booking">Make an Enquiry</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap foot">
+    <span>©️ <span id="year"></span> Elite Global Courier. All rights reserved.</span>
+    <span>Fast · Secure · Reliable</span>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+
+<script>
+document.getElementById("year").textContent = new Date().getFullYear();
+
+function showMessage(element, message) {
+  element.textContent = message;
+  element.style.display = "block";
+}
+
+function getSupabaseClient() {
+  if (typeof supabaseClient === "undefined") {
+    throw new Error("The website database connection is not configured. Please try again later.");
+  }
+  return supabaseClient;
+}
+
+/* Shipment tracking */
+document.getElementById("trackForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("trackButton");
+  const result = document.getElementById("trackResult");
+  const trackingNumber = document.getElementById("trackCode").value.trim();
+
+  if (!trackingNumber) return;
+
+  button.disabled = true;
+  button.textContent = "Checking...";
+  showMessage(result, "Checking shipment information...");
+
+  try {
+    const client = getSupabaseClient();
+    const { data, error } = await client.rpc("track_shipment", {
+      p_tracking_number: trackingNumber
+    });
+
+    if (error) throw error;
+
+    if (!data || data.length === 0) {
+      showMessage(result, "No shipment was found for that tracking number. Please check it and try again.");
+      return;
+    }
+
+    const shipment = data[0];
+    let html = `
+      <strong>Tracking number:</strong> ${escapeHTML(shipment.tracking_number)}<br>
+      <strong>Status:</strong> ${escapeHTML(shipment.shipment_status || "Pending")}<br>
+      <strong>Current location:</strong> ${escapeHTML(shipment.current_location || "Not yet updated")}<br>
+      <strong>Dispatch date:</strong> ${escapeHTML(shipment.dispatch_date || "Not available")}<br>
+      <strong>Estimated delivery:</strong> ${escapeHTML(shipment.estimated_delivery_date || "Not available")}
+    `;
+
+    if (shipment.update_status) {
+      html += `<hr><strong>Latest update:</strong> ${escapeHTML(shipment.update_status)}`;
+      if (shipment.update_location) {
+        html += `<br><strong>Update location:</strong> ${escapeHTML(shipment.update_location)}`;
+      }
+      if (shipment.update_description) {
+        html += `<br>${escapeHTML(shipment.update_description)}`;
+      }
+      if (shipment.update_time) {
+        html += `<br><small>${escapeHTML(shipment.update_time)}</small>`;
+      }
+    }
+
+    result.innerHTML = html;
+    result.style.display = "block";
+
+  } catch (error) {
+    showMessage(result, "Tracking is temporarily unavailable. Please try again later.");
+    console.error("Tracking error:", error);
+  } finally {
+    button.disabled = false;
+    button.textContent = "Check Status";
+  }
+});
+
+/* Prevent HTML from being inserted from database text */
+function escapeHTML(value) {
+  return String(value ?? "").replace(/[&<>"']/g, function(character) {
+    return {
+      "&":"&amp;",
+      "<":"&lt;",
+      ">":"&gt;",
+      '"':"&quot;",
+      "'":"&#039;"
+    }[character];
+  });
+}
+
+/* Shipment enquiry submission */
+document.getElementById("shipmentForm").addEventListener("submit", async function(event) {
+  event.preventDefault();
+
+  const button = document.getElementById("submitButton");
+  const message = document.getElementById("formMessage");
+
+  button.disabled = true;
+  button.textContent = "Submitting...";
+  message.style.display = "none";
+
+  const value = id => document.getElementById(id).value.trim();
+
+  const enquiry = {
+    p_sender_full_name: value("senderName"),
+    p_sender_phone: value("senderPhone"),
+    p_sender_email: value("senderEmail"),
+    p_sender_country: value("senderCountr
