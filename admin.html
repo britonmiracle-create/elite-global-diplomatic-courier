@@ -3,39 +3,37 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Elite Global Courier | Admin Dashboard</title>
+<title>Elite Global Courier | Admin</title>
+
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
+
 <style>
 *{box-sizing:border-box}
-body{margin:0;font-family:Arial,sans-serif;background:#f3f5f9;color:#17233c}
-header{background:#071b3a;color:white;padding:20px}
-header h2{margin:0;color:#e4bd62}
-header p{margin:6px 0 0}
+body{margin:0;background:#f3f5f9;color:#17233c;font-family:Arial,sans-serif}
+header{background:#071b3a;color:white;padding:22px}
+header h2{color:#e4bd62;margin:0}
 main{max-width:1100px;margin:25px auto;padding:15px}
-.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 15px #0000000c}
-h3{margin-top:0;color:#102c55}
+.card{background:white;padding:20px;border-radius:12px;margin-bottom:18px;box-shadow:0 3px 15px #0001}
+h3{color:#102c55}
 input,select,textarea{width:100%;padding:12px;margin:7px 0 14px;border:1px solid #ccd3df;border-radius:7px;font-size:15px}
-button{background:#102c55;color:white;border:0;padding:12px 17px;border-radius:7px;cursor:pointer;margin:4px}
-button.gold{background:#c49a3a;color:#071b3a}
-button.red{background:#a82b35}
-.small{color:#64748b;font-size:13px}
-.hidden{display:none}
+button{background:#102c55;color:white;border:0;padding:12px 17px;border-radius:7px;margin:4px;cursor:pointer}
+.gold{background:#c49a3a;color:#071b3a}
+.red{background:#a82b35}
+.small{font-size:13px;color:#64748b}
+.hidden{display:none!important}
 .grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:12px}
 .shipment{border:1px solid #dce2ec;padding:14px;border-radius:9px;margin:10px 0}
-.shipment strong{color:#102c55}
-#message{padding:12px;border-radius:7px;margin:10px 0}
-table{width:100%;border-collapse:collapse}
-td,th{padding:10px;border-bottom:1px solid #ddd;text-align:left}
+#message{padding:12px;margin:12px 0;border-radius:7px;background:#fff0d6;color:#573c00;overflow-wrap:anywhere}
 #receipt{display:none}
 @media print{
-body{background:white}
 body *{visibility:hidden}
 #receipt,#receipt *{visibility:visible}
-#receipt{display:block;position:absolute;left:0;top:0;width:100%;padding:25px}
+#receipt{display:block!important;position:absolute;top:0;left:0;width:100%;box-shadow:none}
 }
 </style>
 </head>
+
 <body>
 <header>
 <h2>ELITE GLOBAL COURIER</h2>
@@ -46,33 +44,32 @@ body *{visibility:hidden}
 <div id="message" class="hidden"></div>
 
 <section id="login" class="card">
-  <h3>Administrator Login</h3>
-  <p class="small">Sign in with your authorized administrator account.</p>
+<h3>Administrator Login</h3>
+<p class="small">Sign in with your authorized administrator account.</p>
 
-  <label for="email">Email address</label>
-  <input id="email" type="email" placeholder="Admin email">
-
-  <label for="password">Password</label>
-  <input id="password" type="password" placeholder="Password">
-
-  <button type="button" class="gold" onclick="loginAdmin()">
-    Sign In
-  </button>
-</section>
-<button class="gold" onclick="alert('Supabase library: '+typeof window.supabase+' | Client: '+typeof window.supabaseClient)">Sign In</button>
 <label>Email address</label>
-<input id="email" type="email" placeholder="Admin email">
+<input id="email" type="email" placeholder="Admin email" autocomplete="username">
+
 <label>Password</label>
-<input id="password" type="password" placeholder="Password">
-<button class="gold" onclick="alert('Supabase connection: '+typeof window.supabaseClient)">Sign In</button>
+<input id="password" type="password" placeholder="Password" autocomplete="current-password">
+
+<button type="button" class="gold" id="loginButton">Sign In</button>
 </section>
 
 <section id="dashboard" class="hidden">
+
 <div class="card">
 <div class="grid">
-<div><h3>Shipment Management</h3><p class="small">View and manage customer shipments.</p></div>
-<div><button onclick="loadShipments()">Refresh Shipments</button><button class="red" onclick="logoutAdmin()">Log Out</button></div>
+<div>
+<h3>Shipment Management</h3>
+<p class="small">View and manage customer shipments.</p>
 </div>
+<div>
+<button onclick="loadShipments()">Refresh</button>
+<button class="red" onclick="logoutAdmin()">Log Out</button>
+</div>
+</div>
+
 <input id="search" placeholder="Search tracking number or customer name" oninput="showShipments()">
 <div id="shipmentList">Loading shipments...</div>
 </div>
@@ -81,44 +78,133 @@ body *{visibility:hidden}
 <h3>Manage Shipment</h3>
 <input id="shipmentId" type="hidden">
 <p><strong id="trackingLabel"></strong></p>
+
 <div class="grid">
-<div><label>Shipment status</label>
+<div>
+<label>Shipment status</label>
 <select id="status">
-<option>Pending</option><option>Confirmed</option><option>Processing</option><option>Dispatched</option><option>In Transit</option><option>Arrived at Destination</option><option>Out for Delivery</option><option>Delivered</option><option>On Hold</option><option>Cancelled</option>
-</select></div>
-<div><label>Current location</label><input id="location" placeholder="Current location"></div>
-<div><label>Dispatch date</label><input id="dispatch" type="date"></div>
-<div><label>Estimated delivery date</label><input id="estimated" type="date"></div>
-<div><label>Actual delivery date</label><input id="actual" type="date"></div>
+<option>Pending</option>
+<option>Confirmed</option>
+<option>Processing</option>
+<option>Dispatched</option>
+<option>In Transit</option>
+<option>Arrived at Destination</option>
+<option>Out for Delivery</option>
+<option>Delivered</option>
+<option>On Hold</option>
+<option>Cancelled</option>
+</select>
 </div>
+
+<div>
+<label>Current location</label>
+<input id="location">
+</div>
+
+<div>
+<label>Dispatch date</label>
+<input id="dispatch" type="date">
+</div>
+
+<div>
+<label>Estimated delivery date</label>
+<input id="estimated" type="date">
+</div>
+
+<div>
+<label>Actual delivery date</label>
+<input id="actual" type="date">
+</div>
+</div>
+
 <label>Tracking update description</label>
-<textarea id="updateDescription" rows="3" placeholder="Describe this shipment update"></textarea>
+<textarea id="updateDescription" rows="3"></textarea>
+
 <label>Admin remarks</label>
 <textarea id="adminRemarks" rows="2"></textarea>
 
 <h3>Payment Management</h3>
+<p class="small">Only record payments after verifying that the money has actually been received.</p>
+
 <div class="grid">
-<div><label>Currency</label><select id="currency"><option>USD</option><option>NGN</option><option>GBP</option><option>EUR</option><option>RUB</option><option>UAH</option></select></div>
-<div><label>Shipping fee</label><input id="shippingFee" type="number" min="0" step="0.01"></div>
-<div><label>Additional charges</label><input id="additionalCharges" type="number" min="0" step="0.01"></div>
-<div><label>Amount paid</label><input id="amountPaid" type="number" min="0" step="0.01"></div>
-<div><label>Payment method</label><input id="paymentMethod" placeholder="Payment method"></div>
-<div><label>Payment status</label><select id="paymentStatus"><option>Unpaid</option><option>Pending</option><option>Partially Paid</option><option>Paid</option></select></div>
+<div>
+<label>Currency</label>
+<select id="currency">
+<option>USD</option>
+<option>NGN</option>
+<option>GBP</option>
+<option>EUR</option>
+<option>RUB</option>
+<option>UAH</option>
+</select>
+</div>
+
+<div>
+<label>Shipping fee</label>
+<input id="shippingFee" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label>Additional charges</label>
+<input id="additionalCharges" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label>Amount paid</label>
+<input id="amountPaid" type="number" min="0" step="0.01">
+</div>
+
+<div>
+<label>Payment method</label>
+<input id="paymentMethod">
+</div>
+
+<div>
+<label>Payment status</label>
+<select id="paymentStatus">
+<option>Unpaid</option>
+<option>Pending</option>
+<option>Partially Paid</option>
+<option>Paid</option>
+</select>
+</div>
 </div>
 
 <h3>Company Authorization</h3>
+
 <div class="grid">
-<div><label>Company representative</label><input id="representative" placeholder="Representative name"></div>
-<div><label>Representative phone</label><input id="representativePhone" placeholder="Phone"></div>
-<div><label>Representative email</label><input id="representativeEmail" type="email" placeholder="Email"></div>
-<div><label>Authorized by</label><input id="authorizedBy" placeholder="Authorized by"></div>
-<div><label>Authorization date</label><input id="authorizationDate" type="date"></div>
+<div>
+<label>Representative name</label>
+<input id="representative">
 </div>
-<label>Company representative signature (name or signature reference)</label>
-<input id="representativeSignature" placeholder="Representative signature">
+
+<div>
+<label>Representative phone</label>
+<input id="representativePhone">
+</div>
+
+<div>
+<label>Representative email</label>
+<input id="representativeEmail" type="email">
+</div>
+
+<div>
+<label>Authorized by</label>
+<input id="authorizedBy">
+</div>
+
+<div>
+<label>Authorization date</label>
+<input id="authorizationDate" type="date">
+</div>
+</div>
+
+<label>Company representative signature</label>
+<input id="representativeSignature">
 
 <button class="gold" onclick="saveShipment()">Save Changes</button>
 <button onclick="makeReceipt()">Prepare Receipt</button>
+<button onclick="window.print()">Print / Save PDF</button>
 <button onclick="closeEditor()">Close</button>
 </div>
 
@@ -128,14 +214,15 @@ body *{visibility:hidden}
 <h3>SHIPMENT RECEIPT</h3>
 <div id="receiptContent"></div>
 <p>Connecting the World, Delivering Your Dreams.</p>
-<p class="small">This receipt records the shipment and payment information entered by the company.</p>
 </div>
+
 </section>
 </main>
 
 <script>
-const supabaseClient = window.supabaseClient;
-let shipments=[];
+const client = window.supabaseClient;
+let shipments = [];
+let currentShipment = null;
 
 function message(text){
 const box=document.getElementById("message");
@@ -144,112 +231,202 @@ box.classList.remove("hidden");
 window.scrollTo(0,0);
 }
 
+function hideMessage(){
+document.getElementById("message").classList.add("hidden");
+}
+
+function safe(value){
+return String(value??"").replace(/[&<>"']/g,c=>({
+"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"
+}[c]));
+}
+
+function getValue(id){
+return document.getElementById(id).value;
+}
+
+function setValue(id,value){
+document.getElementById(id).value=value??"";
+}
+
+function dateValue(value){
+return value?String(value).slice(0,10):"";
+}
+
 async function loginAdmin(){
-const email=document.getElementById("email").value.trim();
-const password=document.getElementById("password").value;
-if(!email||!password)return message("Enter your email and password.");
-const {error}=await supabaseClient.auth.signInWithPassword({email,password});
-if(error)return message(error.message);
+hideMessage();
+
+if(!client){
+return message("Supabase connection failed. Please check config.js and the Supabase script.");
+}
+
+const email=getValue("email").trim();
+const password=getValue("password");
+
+if(!email||!password){
+return message("Please enter your email and password.");
+}
+
+const button=document.getElementById("loginButton");
+button.disabled=true;
+button.textContent="Signing in...";
+
+try{
+const {error}=await client.auth.signInWithPassword({email,password});
+
+if(error){
+message(error.message);
+return;
+}
+
 await checkAdmin();
+
+}catch(error){
+message("Login error: "+error.message);
+}finally{
+button.disabled=false;
+button.textContent="Sign In";
+}
 }
 
 async function checkAdmin(){
-const {data:{user}}=await supabaseClient.auth.getUser();
-if(!user){
+const {data:{user},error:userError}=await client.auth.getUser();
+
+if(userError||!user){
 document.getElementById("login").classList.remove("hidden");
 document.getElementById("dashboard").classList.add("hidden");
 return;
 }
-const {data,error}=await supabaseClient.from("admin_users").select("user_id").eq("user_id",user.id).maybeSingle();
+
+const {data,error}=await client
+.from("admin_users")
+.select("user_id")
+.eq("user_id",user.id)
+.maybeSingle();
+
 if(error||!data){
-await supabaseClient.auth.signOut();
-return message("This account is not authorized as an administrator.");
+await client.auth.signOut();
+message("This account is not authorized as an administrator.");
+return;
 }
+
 document.getElementById("login").classList.add("hidden");
 document.getElementById("dashboard").classList.remove("hidden");
-loadShipments();
+
+await loadShipments();
 }
 
 async function logoutAdmin(){
-await supabaseClient.auth.signOut();
+await client.auth.signOut();
 document.getElementById("dashboard").classList.add("hidden");
 document.getElementById("login").classList.remove("hidden");
+closeEditor();
 }
 
 async function loadShipments(){
-const {data,error}=await supabaseClient.from("shipments").select("*").order("created_at",{ascending:false}).limit(200);
-if(error)return message("Could not load shipments: "+error.message);
+hideMessage();
+
+const {data,error}=await client
+.from("shipments")
+.select("*")
+.order("created_at",{ascending:false})
+.limit(200);
+
+if(error){
+return message("Unable to load shipments: "+error.message);
+}
+
 shipments=data||[];
 showShipments();
 }
 
 function showShipments(){
-const term=document.getElementById("search").value.toLowerCase();
+const term=getValue("search").toLowerCase();
+
 const filtered=shipments.filter(s=>
 String(s.tracking_number||"").toLowerCase().includes(term)||
-String(s.sender_name||s.sender_full_name||"").toLowerCase().includes(term)||
-String(s.recipient_name||s.recipient_full_name||"").toLowerCase().includes(term)
+String(s.sender_full_name||s.sender_name||"").toLowerCase().includes(term)||
+String(s.recipient_full_name||s.recipient_name||"").toLowerCase().includes(term)
 );
+
 const list=document.getElementById("shipmentList");
-if(!filtered.length){list.innerHTML="<p>No shipments found.</p>";return;}
+
+if(!filtered.length){
+list.innerHTML="<p>No shipments found.</p>";
+return;
+}
+
 list.innerHTML=filtered.map(s=>`
 <div class="shipment">
 <strong>${safe(s.tracking_number)}</strong>
 <p>Sender: ${safe(s.sender_full_name||s.sender_name)}</p>
 <p>Recipient: ${safe(s.recipient_full_name||s.recipient_name)}</p>
 <p>Status: ${safe(s.shipment_status)}</p>
-<button onclick="editShipment('${s.id}')">Manage Shipment</button>
-</div>`).join("");
+<button onclick="editShipment('${safe(s.id)}')">Manage Shipment</button>
+</div>
+`).join("");
 }
-
-function safe(value){
-return String(value??"").replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
-}
-function dateValue(v){return v?String(v).slice(0,10):"";}
-function setValue(id,value){document.getElementById(id).value=value??"";}
-function getValue(id){return document.getElementById(id).value;}
 
 function editShipment(id){
 const s=shipments.find(x=>x.id===id);
 if(!s)return;
+
+currentShipment=s;
+
 setValue("shipmentId",s.id);
-setValue("trackingLabel","Tracking: "+s.tracking_number);
 document.getElementById("trackingLabel").textContent="Tracking: "+s.tracking_number;
 setValue("status",s.shipment_status||"Pending");
 setValue("location",s.current_location);
 setValue("dispatch",dateValue(s.dispatch_date));
 setValue("estimated",dateValue(s.estimated_delivery_date));
 setValue("actual",dateValue(s.actual_delivery_date));
-setValue("adminRemarks",s.admin_remarks||"");
+setValue("updateDescription","");
+setValue("adminRemarks",s.admin_remarks);
 setValue("currency",s.currency||"USD");
-setValue("shippingFee",s.shipping_fee??s.delivery_charges??0);
-setValue("additionalCharges",s.additional_charges??s.other_fees??0);
-setValue("amountPaid",s.amount_paid??s.total_paid??0);
+setValue("shippingFee",s.shipping_fee??0);
+setValue("additionalCharges",s.additional_charges??0);
+setValue("amountPaid",s.amount_paid??0);
 setValue("paymentMethod",s.payment_method);
 setValue("paymentStatus",s.payment_status||"Unpaid");
-setValue("representative",s.company_representative_name||s.company_representative);
+setValue("representative",s.company_representative_name||"");
 setValue("representativePhone",s.representative_phone);
 setValue("representativeEmail",s.representative_email);
 setValue("authorizedBy",s.authorized_by);
 setValue("authorizationDate",dateValue(s.authorization_date));
 setValue("representativeSignature",s.company_representative_signature);
-setValue("updateDescription","");
+
 document.getElementById("editor").classList.remove("hidden");
 document.getElementById("receipt").style.display="none";
 document.getElementById("editor").scrollIntoView({behavior:"smooth"});
 }
 
-function closeEditor(){document.getElementById("editor").classList.add("hidden");}
+function closeEditor(){
+document.getElementById("editor").classList.add("hidden");
+}
 
 async function saveShipment(){
+hideMessage();
+
 const id=getValue("shipmentId");
 const shipping=Number(getValue("shippingFee")||0);
 const extra=Number(getValue("additionalCharges")||0);
 const paid=Number(getValue("amountPaid")||0);
 const total=shipping+extra;
-if(shipping<0||extra<0||paid<0||paid>total)return message("Check the payment amounts. Amount paid cannot exceed the total.");
+const balance=total-paid;
 const paymentStatus=getValue("paymentStatus");
-if(paymentStatus==="Paid"&&paid!==total)return message("To mark Paid, amount paid must equal the total amount.");
+
+if(shipping<0||extra<0||paid<0||paid>total){
+return message("Please check the payment amounts. Amount paid cannot exceed the total.");
+}
+
+if(paymentStatus==="Paid"&&paid!==total){
+return message("The full amount must be recorded before marking the shipment Paid.");
+}
+
+if(paymentStatus==="Partially Paid"&&(paid<=0||balance<=0)){
+return message("Enter a partial payment amount greater than zero and less than the total.");
+}
+
 const changes={
 shipment_status:getValue("status"),
 current_location:getValue("location"),
@@ -262,78 +439,111 @@ shipping_fee:shipping,
 additional_charges:extra,
 total_amount:total,
 amount_paid:paid,
-balance:total-paid,
-outstanding_balance:total-paid,
+balance:balance,
+outstanding_balance:balance,
 payment_method:getValue("paymentMethod"),
 payment_status:paymentStatus,
 company_representative_name:getValue("representative"),
-company_representative:getValue("representative"),
 representative_phone:getValue("representativePhone"),
 representative_email:getValue("representativeEmail"),
 authorized_by:getValue("authorizedBy"),
 authorization_date:getValue("authorizationDate")||null,
 company_representative_signature:getValue("representativeSignature")
 };
-const {error}=await supabaseClient.from("shipments").update(changes).eq("id",id);
-if(error)return message("Save failed: "+error.message);
-const s=shipments.find(x=>x.id===id);
+
+const {error}=await client
+.from("shipments")
+.update(changes)
+.eq("id",id);
+
+if(error){
+return message("Save failed: "+error.message);
+}
+
 const description=getValue("updateDescription");
-if(s&&(s.shipment_status!==changes.shipment_status||s.current_location!==changes.current_location||description)){
-const {error:updateError}=await supabaseClient.from("shipment_updates").insert({
+const status=getValue("status");
+const location=getValue("location");
+
+if(currentShipment&&(currentShipment.shipment_status!==status||
+currentShipment.current_location!==location||description)){
+
+const {error:updateError}=await client
+.from("shipment_updates")
+.insert({
 shipment_id:id,
-tracking_number:s.tracking_number,
-status:changes.shipment_status,
-location:changes.current_location,
-description:description||("Shipment status updated to "+changes.shipment_status),
-notes:description||changes.admin_remarks,
+tracking_number:currentShipment.tracking_number,
+status:status,
+location:location,
+description:description||("Shipment status updated to "+status),
+notes:description||getValue("adminRemarks"),
 updated_by:"Administrator"
 });
-if(updateError)return message("Shipment saved, but tracking history could not be added: "+updateError.message);
+
+if(updateError){
+return message("Shipment saved, but tracking history failed: "+updateError.message);
 }
+}
+
 message("Shipment changes saved successfully.");
 await loadShipments();
 }
 
 function makeReceipt(){
-const id=getValue("shipmentId");
-const s=shipments.find(x=>x.id===id);
+const s=currentShipment;
 if(!s)return;
-const total=Number(getValue("shippingFee")||0)+Number(getValue("additionalCharges")||0);
+
+const shipping=Number(getValue("shippingFee")||0);
+const extra=Number(getValue("additionalCharges")||0);
 const paid=Number(getValue("amountPaid")||0);
+const total=shipping+extra;
 const currency=getValue("currency");
+
 document.getElementById("receiptContent").innerHTML=`
-<p><b>Receipt number:</b> ${safe(s.receipt_number||"To be assigned")}</p>
+<p><b>Receipt number:</b> ${safe(s.receipt_number||"Not yet assigned")}</p>
 <p><b>Tracking number:</b> ${safe(s.tracking_number)}</p>
 <p><b>Date:</b> ${new Date().toLocaleDateString()}</p>
-<hr><h3>Sender</h3>
+<hr>
+<h3>Sender</h3>
 <p>${safe(s.sender_full_name||s.sender_name)}</p>
-<p>${safe(s.sender_address)}</p><p>${safe(s.sender_phone)}</p>
-<hr><h3>Recipient</h3>
+<p>${safe(s.sender_address)}</p>
+<p>${safe(s.sender_phone)}</p>
+<hr>
+<h3>Recipient</h3>
 <p>${safe(s.recipient_full_name||s.recipient_name)}</p>
-<p>${safe(s.recipient_address)}</p><p>${safe(s.recipient_phone)}</p>
-<hr><h3>Package</h3>
+<p>${safe(s.recipient_address)}</p>
+<p>${safe(s.recipient_phone)}</p>
+<hr>
+<h3>Package</h3>
 <p>${safe(s.package_description||s.description)}</p>
 <p>Weight: ${safe(s.weight_kg||s.weight)} kg</p>
 <p>Shipping method: ${safe(s.shipping_method)}</p>
-<hr><h3>Payment</h3>
-<p>Shipping fee: ${currency} ${shippingFormat(getValue("shippingFee"))}</p>
-<p>Additional charges: ${currency} ${shippingFormat(getValue("additionalCharges"))}</p>
+<hr>
+<h3>Payment</h3>
+<p>Shipping fee: ${currency} ${shipping.toFixed(2)}</p>
+<p>Additional charges: ${currency} ${extra.toFixed(2)}</p>
 <p><b>Total: ${currency} ${total.toFixed(2)}</b></p>
 <p>Amount paid: ${currency} ${paid.toFixed(2)}</p>
 <p>Balance: ${currency} ${(total-paid).toFixed(2)}</p>
 <p>Payment status: ${safe(getValue("paymentStatus"))}</p>
-<hr><h3>Authorization</h3>
+<hr>
+<h3>Company Authorization</h3>
 <p>Representative: ${safe(getValue("representative"))}</p>
 <p>Authorized by: ${safe(getValue("authorizedBy"))}</p>
 <p>Authorization date: ${safe(getValue("authorizationDate"))}</p>
 `;
+
 document.getElementById("receipt").style.display="block";
 document.getElementById("receipt").scrollIntoView();
 }
-function shippingFormat(v){return Number(v||0).toFixed(2);}
 
-supabaseClient.auth.onAuthStateChange(()=>setTimeout(checkAdmin,0));
+document.getElementById("loginButton").addEventListener("click",loginAdmin);
+
+if(!client){
+message("Supabase did not load. Check config.js and the Supabase CDN.");
+}else{
 checkAdmin();
+}
 </script>
+
 </body>
 </html>
