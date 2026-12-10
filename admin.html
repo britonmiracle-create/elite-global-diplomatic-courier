@@ -290,6 +290,39 @@ button.textContent="Sign In";
 }
 
 async function checkAdmin(){
+  try {
+    const { data, error } = await client.auth.getUser();
+
+    if (error || !data.user) {
+      document.getElementById("login").classList.remove("hidden");
+      document.getElementById("dashboard").classList.add("hidden");
+      return;
+    }
+
+    const { data: admin, error: adminError } = await client
+      .from("admin_users")
+      .select("user_id")
+      .eq("user_id", data.user.id)
+      .maybeSingle();
+
+    if (adminError) {
+      return message("Admin verification error: " + adminError.message);
+    }
+
+    if (!admin) {
+      await client.auth.signOut();
+      return message("This account is not authorized as an administrator.");
+    }
+
+    document.getElementById("login").classList.add("hidden");
+    document.getElementById("dashboard").classList.remove("hidden");
+
+    await loadShipments();
+
+  } catch (error) {
+    message("Dashboard error: " + error.message);
+  }
+}
 const {data:{user},error:userError}=await client.auth.getUser();
 
 if(userError||!user){
