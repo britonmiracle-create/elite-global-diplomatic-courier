@@ -2,285 +2,105 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<meta name="description" content="Elite Global Courier — fast, secure and reliable courier enquiries and shipment tracking.">
-<title>Elite Global Courier | Connecting the World</title>
-
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elite Global Courier | Shipment Booking</title>
 <style>
 :root {
-  --navy: #071b36;
-  --navy2: #102d50;
-  --gold: #d6ad55;
-  --white: #ffffff;
-  --light: #f4f6fa;
-  --text: #263449;
-  --muted: #68778b;
-  --border: #dce3ed;
+  --navy:#071b36;
+  --blue:#173d65;
+  --gold:#d6ad55;
+  --light:#f4f6fa;
+  --text:#263449;
+  --border:#dce3ed;
 }
-* { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
-body {
-  margin: 0;
-  font-family: Arial, Helvetica, sans-serif;
-  color: var(--text);
-  background: var(--white);
-  line-height: 1.6;
-}
-header {
-  background: var(--navy);
-  color: white;
-  padding: 16px 5%;
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  flex-wrap: wrap;
-  gap: 12px;
-}
-.brand {
-  font-size: 19px;
-  font-weight: 800;
-  letter-spacing: 1px;
-}
-.brand span { color: var(--gold); }
-nav { display: flex; gap: 20px; flex-wrap: wrap; }
-nav a {
-  color: white;
-  text-decoration: none;
-  font-size: 14px;
-}
-nav a:hover { color: var(--gold); }
-.hero {
-  background: linear-gradient(120deg, #071b36, #173d65);
-  color: white;
-  padding: 75px 6%;
-  display: grid;
-  grid-template-columns: 1.2fr 0.8fr;
-  align-items: center;
-  gap: 35px;
-}
-.hero h1 {
-  font-size: clamp(32px, 5vw, 54px);
-  line-height: 1.12;
-  margin: 12px 0;
-}
-.hero h1 span { color: var(--gold); }
-.hero p { color: #e0e8f2; max-width: 580px; }
-.eyebrow {
-  color: var(--gold);
-  font-weight: bold;
-  letter-spacing: 2px;
-  text-transform: uppercase;
-  font-size: 12px;
-}
-.hero-art {
-  min-height: 240px;
-  border: 1px solid rgba(214,173,85,.55);
-  border-radius: 18px;
-  background: radial-gradient(circle at center, #244d75, #0b2341);
-  display: flex;
-  align-items: center;
-  justify-content: center;
-  font-size: 100px;
-}
-.btn {
-  display: inline-block;
-  background: var(--gold);
-  color: var(--navy);
-  padding: 13px 22px;
-  border-radius: 5px;
-  text-decoration: none;
-  font-weight: bold;
-  border: none;
-  cursor: pointer;
-}
-.btn:hover { filter: brightness(1.06); }
-section { padding: 55px 6%; }
-.section-title {
-  text-align: center;
-  margin: 0 auto 30px;
-  max-width: 700px;
-}
-.section-title h2 { color: var(--navy); font-size: 29px; margin-bottom: 8px; }
-.section-title p { color: var(--muted); }
-.features {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  gap: 20px;
-}
-.feature {
-  background: var(--light);
-  border-radius: 10px;
-  padding: 25px;
-  text-align: center;
-}
-.feature .symbol { font-size: 34px; }
-.feature h3 { color: var(--navy); margin-bottom: 5px; }
-.feature p { color: var(--muted); font-size: 14px; }
-.form-section { background: var(--light); }
-.form-card {
-  max-width: 900px;
-  margin: auto;
-  background: white;
-  padding: 28px;
-  border-radius: 12px;
-  box-shadow: 0 5px 25px rgba(7,27,54,.07);
-}
-.form-card h3 {
-  color: var(--navy);
-  border-bottom: 2px solid var(--gold);
-  padding-bottom: 8px;
-  margin-top: 28px;
-}
-.form-card h3:first-child { margin-top: 0; }
-.form-grid {
-  display: grid;
-  grid-template-columns: repeat(2, 1fr);
-  gap: 15px;
-}
-.field { display: flex; flex-direction: column; gap: 6px; }
-.field.full { grid-column: 1 / -1; }
-label { font-weight: 600; font-size: 13px; }
-input, select, textarea {
-  width: 100%;
-  padding: 12px;
-  border: 1px solid var(--border);
-  border-radius: 5px;
-  font: inherit;
-  background: white;
-  color: var(--text);
-}
-textarea { min-height: 85px; resize: vertical; }
-input:focus, select:focus, textarea:focus {
-  outline: 2px solid rgba(214,173,85,.35);
-  border-color: var(--gold);
-}
-.checkline {
-  display: flex;
-  gap: 10px;
-  align-items: flex-start;
-  margin: 15px 0;
-  font-size: 13px;
-}
-.checkline input { width: auto; margin-top: 4px; }
-.notice {
-  background: #fff8e9;
-  border-left: 4px solid var(--gold);
-  padding: 12px;
-  font-size: 13px;
-  margin: 18px 0;
-}
-.status-message {
-  margin-top: 15px;
-  padding: 12px;
-  border-radius: 5px;
-  display: none;
-  overflow-wrap: anywhere;
-}
-.status-message.success { display: block; background: #e8f7ed; color: #176534; }
-.status-message.error { display: block; background: #fff0f0; color: #a32323; }
-.tracking {
-  background: var(--navy);
-  color: white;
-}
-.tracking .section-title h2 { color: white; }
-.tracking .section-title p { color: #d4dfec; }
-.track-card {
-  max-width: 700px;
-  margin: auto;
-  background: white;
-  color: var(--text);
-  padding: 25px;
-  border-radius: 10px;
-}
-.track-row {
-  padding: 13px 0;
-  border-bottom: 1px solid var(--border);
-}
-.track-row strong { color: var(--navy); }
-.track-history { margin-top: 20px; }
-.track-history-item {
-  border-left: 3px solid var(--gold);
-  padding: 5px 0 15px 15px;
-  margin-left: 5px;
-}
-footer {
-  background: #041226;
-  color: #d5deea;
-  text-align: center;
-  padding: 30px 6%;
-  font-size: 13px;
-}
-footer strong { color: var(--gold); }
-@media(max-width: 700px) {
-  .hero { grid-template-columns: 1fr; padding: 55px 6%; }
-  .hero-art { min-height: 170px; font-size: 75px; }
-  .features { grid-template-columns: 1fr; }
-  .form-grid { grid-template-columns: 1fr; }
-  .field.full { grid-column: auto; }
-  .form-card { padding: 19px; }
-  nav { gap: 12px; }
+*{box-sizing:border-box}
+body{margin:0;font-family:Arial,sans-serif;color:var(--text);line-height:1.6}
+header{background:var(--navy);color:white;padding:18px 6%;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.brand{font-size:19px;font-weight:bold;letter-spacing:1px}
+.brand span{color:var(--gold)}
+nav{display:flex;gap:18px;flex-wrap:wrap}
+nav a{color:white;text-decoration:none;font-size:14px}
+nav a:hover{color:var(--gold)}
+.hero{background:linear-gradient(120deg,var(--navy),var(--blue));color:white;padding:65px 6%;display:grid;grid-template-columns:1.2fr .8fr;align-items:center;gap:25px}
+.hero h1{font-size:clamp(32px,5vw,52px);line-height:1.15}
+.hero h1 span{color:var(--gold)}
+.hero p{color:#e0e8f2}
+.eyebrow{color:var(--gold);font-weight:bold;letter-spacing:2px;font-size:12px}
+.hero-art{min-height:210px;border:1px solid var(--gold);border-radius:18px;background:radial-gradient(circle,#244d75,var(--navy));display:flex;align-items:center;justify-content:center;font-size:90px}
+.btn{display:inline-block;background:var(--gold);color:var(--navy);padding:13px 22px;border:0;border-radius:5px;font-weight:bold;cursor:pointer;text-decoration:none}
+.btn:disabled{opacity:.6;cursor:wait}
+section{padding:50px 6%}
+.section-title{text-align:center;max-width:700px;margin:0 auto 28px}
+.section-title h2{color:var(--navy);font-size:29px}
+.section-title p{color:#68778b}
+.form-section{background:var(--light)}
+.form-card{max-width:920px;margin:auto;background:white;padding:28px;border-radius:12px;box-shadow:0 5px 25px #071b3610}
+.form-card h3{color:var(--navy);border-bottom:2px solid var(--gold);padding-bottom:8px;margin-top:28px}
+.form-card h3:first-child{margin-top:0}
+.form-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:15px}
+.field{display:flex;flex-direction:column;gap:6px}
+.field.full{grid-column:1/-1}
+label{font-size:13px;font-weight:bold}
+input,select,textarea{width:100%;padding:12px;border:1px solid var(--border);border-radius:5px;font:inherit;background:white;color:var(--text)}
+input:focus,select:focus,textarea:focus{outline:2px solid #d6ad5555;border-color:var(--gold)}
+textarea{min-height:85px;resize:vertical}
+.notice{background:#fff8e9;border-left:4px solid var(--gold);padding:13px;margin:18px 0;font-size:13px}
+.checkline{display:flex;align-items:flex-start;gap:10px;margin:15px 0;font-size:13px}
+.checkline input{width:auto;margin-top:5px}
+.signature-wrap{border:1px solid var(--border);border-radius:7px;padding:10px;background:#fff}
+#signaturePad{width:100%;height:180px;display:block;touch-action:none;cursor:crosshair;background:#fff}
+.signature-actions{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-top:10px}
+.clear-btn{background:#e9edf3;color:var(--navy);border:0;border-radius:5px;padding:9px 15px;cursor:pointer}
+.message{display:none;padding:14px;margin-top:16px;border-radius:5px;overflow-wrap:anywhere}
+.message.success{display:block;background:#e8f7ed;color:#176534}
+.message.error{display:block;background:#fff0f0;color:#a32323}
+.tracking{background:var(--navy);color:white}
+.tracking .section-title h2{color:white}
+.tracking .section-title p{color:#d4dfec}
+.track-card{max-width:720px;margin:auto;background:white;color:var(--text);padding:25px;border-radius:10px}
+.track-row{padding:12px 0;border-bottom:1px solid var(--border)}
+.track-row strong{color:var(--navy)}
+.track-history{margin-top:20px}
+.track-history-item{border-left:3px solid var(--gold);padding:5px 0 15px 15px;margin-left:5px}
+footer{background:#041226;color:#d5deea;text-align:center;padding:30px 6%;font-size:13px}
+footer strong{color:var(--gold)}
+@media(max-width:700px){
+ .hero{grid-template-columns:1fr;padding:48px 6%}
+ .hero-art{min-height:150px;font-size:70px}
+ .form-grid{grid-template-columns:1fr}
+ .field.full{grid-column:auto}
+ .form-card{padding:19px}
 }
 </style>
 </head>
-
 <body>
 
 <header>
   <div class="brand">ELITE GLOBAL <span>COURIER</span></div>
   <nav>
     <a href="#home">Home</a>
-    <a href="#services">Services</a>
-    <a href="#booking">Send a Package</a>
+    <a href="#booking">Book Shipment</a>
     <a href="#tracking">Track Shipment</a>
-    <a href="#contact">Contact</a>
   </nav>
 </header>
 
 <main>
 <section class="hero" id="home">
   <div>
-    <div class="eyebrow">Fast • Secure • Reliable</div>
+    <div class="eyebrow">FAST • SECURE • RELIABLE</div>
     <h1>Connecting the World, <span>Delivering Your Dreams.</span></h1>
-    <p>
-      Welcome to Elite Global Courier. Submit your shipment enquiry
-      and follow your shipment progress using your tracking number.
-    </p>
-    <a class="btn" href="#booking">Send a Package</a>
-    <a class="btn" href="#tracking" style="margin-left:8px;background:white;">Track Shipment</a>
+    <p>Submit your shipment details, provide your signature and keep your tracking number to follow shipment updates.</p>
+    <a class="btn" href="#booking">Book a Shipment</a>
+    <a class="btn" href="#tracking" style="background:white;margin-left:7px">Track Shipment</a>
   </div>
-  <div class="hero-art" aria-label="Courier delivery illustration">📦✈️</div>
-</section>
-
-<section id="services">
-  <div class="section-title">
-    <div class="eyebrow">What We Do</div>
-    <h2>Courier Services</h2>
-    <p>Submit your delivery requirements and our team can follow up with you.</p>
-  </div>
-  <div class="features">
-    <div class="feature">
-      <div class="symbol">📦</div>
-      <h3>Package Delivery</h3>
-      <p>Shipment enquiries for personal and business packages.</p>
-    </div>
-    <div class="feature">
-      <div class="symbol">🌍</div>
-      <h3>International Enquiries</h3>
-      <p>Provide your pickup and destination details for review.</p>
-    </div>
-    <div class="feature">
-      <div class="symbol">🔎</div>
-      <h3>Shipment Tracking</h3>
-      <p>Check the latest shipment updates entered by our team.</p>
-    </div>
-  </div>
+  <div class="hero-art">📦✈️</div>
 </section>
 
 <section class="form-section" id="booking">
   <div class="section-title">
-    <div class="eyebrow">Shipment Request</div>
-    <h2>Send a Package</h2>
-    <p>Complete the information below to submit a shipment enquiry.</p>
+    <div class="eyebrow">SHIPMENT REGISTRATION</div>
+    <h2>Customer Shipment Form</h2>
+    <p>Please provide accurate sender, recipient and package information.</p>
   </div>
 
   <div class="form-card">
@@ -386,11 +206,46 @@ footer strong { color: var(--gold); }
         </div>
       </div>
 
-      <h3>4. Confirmation</h3>
+      <h3>4. Shipment Dates</h3>
+      <div class="form-grid">
+        <div class="field">
+          <label for="dispatchDate">Requested dispatch date</label>
+          <input id="dispatchDate" type="date">
+        </div>
+        <div class="field">
+          <label for="estimatedDeliveryDate">Requested estimated delivery date</label>
+          <input id="estimatedDeliveryDate" type="date">
+        </div>
+      </div>
       <div class="notice">
-        Submitting this form creates a shipment enquiry. It does not
-        confirm a booking, dispatch, delivery date or payment.
-        The company must review and confirm the details.
+        These dates are requested by the customer. The company must confirm the actual dispatch and estimated delivery dates.
+      </div>
+
+      <h3>5. Special Instructions and Shipment Notes</h3>
+      <div class="form-grid">
+        <div class="field full">
+          <label for="specialInstructions">Special delivery / handling instructions</label>
+          <textarea id="specialInstructions" placeholder="For example: fragile package, handle with care..."></textarea>
+        </div>
+        <div class="field full">
+          <label for="shipmentNotes">Additional shipment notes</label>
+          <textarea id="shipmentNotes" placeholder="Any other information about this shipment..."></textarea>
+        </div>
+      </div>
+
+      <h3>6. Sender's Signature</h3>
+      <p style="font-size:13px;color:#68778b">Please sign in the box below using your finger or mouse.</p>
+      <div class="signature-wrap">
+        <canvas id="signaturePad"></canvas>
+        <div class="signature-actions">
+          <small id="signatureStatus">Signature required</small>
+          <button type="button" class="clear-btn" id="clearSignature">Clear signature</button>
+        </div>
+      </div>
+
+      <h3>7. Confirmation and Authorization</h3>
+      <div class="notice">
+        By signing and submitting, you confirm that the shipment information you provided is accurate and authorize the company to process this shipment enquiry. Submission does not itself confirm dispatch, delivery or payment.
       </div>
       <label class="checkline">
         <input type="checkbox" id="senderConfirmation" required>
@@ -401,19 +256,17 @@ footer strong { color: var(--gold); }
         <span>I agree that my information may be used to process this shipment enquiry.</span>
       </label>
 
-      <button class="btn" id="submitShipment" type="submit">
-        Submit Shipment Enquiry
-      </button>
-      <div id="shipmentMessage" class="status-message" role="status"></div>
+      <button class="btn" id="submitShipment" type="submit">Submit Shipment Form</button>
+      <div id="shipmentMessage" class="message" role="status"></div>
     </form>
   </div>
 </section>
 
 <section class="tracking" id="tracking">
   <div class="section-title">
-    <div class="eyebrow">Shipment Updates</div>
+    <div class="eyebrow">SHIPMENT UPDATES</div>
     <h2>Track Your Shipment</h2>
-    <p>Enter the tracking number provided after your enquiry is reviewed.</p>
+    <p>Enter the tracking number provided after your shipment enquiry is registered.</p>
   </div>
   <div class="track-card">
     <form id="trackForm">
@@ -421,70 +274,131 @@ footer strong { color: var(--gold); }
         <label for="trackCode">Tracking number</label>
         <input id="trackCode" placeholder="Example: EGC-XXXXXXXXXXXX" required>
       </div>
-      <button class="btn" type="submit" style="margin-top:13px;">Track Now</button>
+      <button class="btn" type="submit" style="margin-top:13px">Track Now</button>
     </form>
     <div id="trackResult" aria-live="polite"></div>
-  </div>
-</section>
-
-<section id="contact">
-  <div class="section-title">
-    <div class="eyebrow">Get in Touch</div>
-    <h2>Contact Elite Global Courier</h2>
-    <p>For enquiries about a shipment, please use the shipment form above.</p>
   </div>
 </section>
 </main>
 
 <footer>
   <strong>ELITE GLOBAL COURIER</strong>
-  <p>Fast • Secure • Reliable</p>
+  <p>FAST • SECURE • RELIABLE</p>
   <p>Connecting the World, Delivering Your Dreams.</p>
   <p>©️ <span id="year"></span> Elite Global Courier. All rights reserved.</p>
   <p>This website is for courier enquiries and shipment updates. It does not represent a government, embassy or diplomatic agency.</p>
 </footer>
 
-<!-- Load Supabase first, then your project configuration -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
 <script src="config.js"></script>
-
 <script>
 document.getElementById("year").textContent = new Date().getFullYear();
 
-const shipmentForm = document.getElementById("shipmentForm");
-const shipmentMessage = document.getElementById("shipmentMessage");
+const form = document.getElementById("shipmentForm");
+const message = document.getElementById("shipmentMessage");
 const submitButton = document.getElementById("submitShipment");
-const trackForm = document.getElementById("trackForm");
-const trackResult = document.getElementById("trackResult");
+const canvas = document.getElementById("signaturePad");
+const ctx = canvas.getContext("2d");
+const signatureStatus = document.getElementById("signatureStatus");
 
-function showMessage(element, message, type) {
-  element.className = "status-message " + type;
-  element.textContent = message;
+let drawing = false;
+let hasSignature = false;
+
+function setupCanvas() {
+  const rect = canvas.getBoundingClientRect();
+  const oldImage = hasSignature ? canvas.toDataURL() : null;
+  const ratio = Math.max(window.devicePixelRatio || 1, 1);
+
+  canvas.width = rect.width * ratio;
+  canvas.height = 180 * ratio;
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  ctx.lineWidth = 2.5;
+  ctx.lineCap = "round";
+  ctx.lineJoin = "round";
+  ctx.strokeStyle = "#071b36";
+
+  if (oldImage) {
+    const image = new Image();
+    image.onload = () => ctx.drawImage(image, 0, 0, rect.width, 180);
+    image.src = oldImage;
+  }
 }
+setupCanvas();
+
+function point(event) {
+  const rect = canvas.getBoundingClientRect();
+  return {x:event.clientX - rect.left, y:event.clientY - rect.top};
+}
+
+canvas.addEventListener("pointerdown", function(event) {
+  event.preventDefault();
+  drawing = true;
+  canvas.setPointerCapture(event.pointerId);
+  const p = point(event);
+  ctx.beginPath();
+  ctx.moveTo(p.x, p.y);
+});
+
+canvas.addEventListener("pointermove", function(event) {
+  if (!drawing) return;
+  event.preventDefault();
+  const p = point(event);
+  ctx.lineTo(p.x, p.y);
+  ctx.stroke();
+  hasSignature = true;
+  signatureStatus.textContent = "Signature added";
+});
+
+function stopDrawing() {
+  drawing = false;
+}
+canvas.addEventListener("pointerup", stopDrawing);
+canvas.addEventListener("pointercancel", stopDrawing);
+canvas.addEventListener("pointerleave", stopDrawing);
+
+document.getElementById("clearSignature").addEventListener("click", function() {
+  ctx.clearRect(0, 0, canvas.width, canvas.height);
+  hasSignature = false;
+  signatureStatus.textContent = "Signature required";
+});
 
 function getValue(id) {
   return document.getElementById(id).value.trim();
 }
 
 function escapeHTML(value) {
-  return String(value ?? "").replace(/[&<>"']/g, function(char) {
-    return {
-      "&": "&amp;",
-      "<": "&lt;",
-      ">": "&gt;",
-      '"': "&quot;",
-      "'": "&#039;"
-    }[char];
+  return String(value ?? "").replace(/[&<>"']/g, function(c) {
+    return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#039;"}[c];
   });
 }
 
-shipmentForm.addEventListener("submit", async function(event) {
+function showMessage(element, text, type) {
+  element.className = "message " + type;
+  element.textContent = text;
+}
+
+function databaseReady() {
+  return typeof supabaseClient !== "undefined" && supabaseClient;
+}
+
+form.addEventListener("submit", async function(event) {
   event.preventDefault();
 
-  if (!window.supabase || !window.supabaseClient) {
-    showMessage(shipmentMessage,
-      "Connection error. Please check config.js and reload the website.",
-      "error");
+  if (!databaseReady()) {
+    showMessage(message, "Database connection error. Please check config.js.", "error");
+    return;
+  }
+
+  if (!hasSignature) {
+    showMessage(message, "Please provide your signature before submitting.", "error");
+    return;
+  }
+
+  const dispatch = getValue("dispatchDate");
+  const estimated = getValue("estimatedDeliveryDate");
+
+  if (dispatch && estimated && estimated < dispatch) {
+    showMessage(message, "Estimated delivery date cannot be before dispatch date.", "error");
     return;
   }
 
@@ -492,139 +406,103 @@ shipmentForm.addEventListener("submit", async function(event) {
   submitButton.textContent = "Submitting...";
 
   try {
-    const weightValue = getValue("weightKg");
+    const weight = getValue("weightKg");
 
     const enquiry = {
-      p_sender_full_name: getValue("senderName"),
-      p_sender_phone: getValue("senderPhone"),
-      p_sender_email: getValue("senderEmail") || null,
-      p_sender_country: getValue("senderCountry") || null,
-      p_sender_state_city: getValue("senderCity") || null,
-      p_sender_address: getValue("senderAddress") || null,
+      p_sender_full_name:getValue("senderName"),
+      p_sender_phone:getValue("senderPhone"),
+      p_sender_email:getValue("senderEmail") || null,
+      p_sender_country:getValue("senderCountry") || null,
+      p_sender_state_city:getValue("senderCity") || null,
+      p_sender_address:getValue("senderAddress") || null,
 
-      p_recipient_full_name: getValue("recipientName"),
-      p_recipient_phone: getValue("recipientPhone"),
-      p_recipient_email: getValue("recipientEmail") || null,
-      p_destination_country: getValue("destinationCountry") || null,
-      p_destination_state_city: getValue("destinationCity") || null,
-      p_recipient_address: getValue("recipientAddress") || null,
+      p_recipient_full_name:getValue("recipientName"),
+      p_recipient_phone:getValue("recipientPhone"),
+      p_recipient_email:getValue("recipientEmail") || null,
+      p_destination_country:getValue("destinationCountry") || null,
+      p_destination_state_city:getValue("destinationCity") || null,
+      p_recipient_address:getValue("recipientAddress") || null,
 
-      p_package_description: getValue("packageDescription"),
-      p_package_category: getValue("packageCategory"),
-      p_number_of_packages: Number(getValue("numberPackages")),
-      p_weight_kg: weightValue ? Number(weightValue) : null,
-      p_dimensions: getValue("dimensions") || null,
-      p_shipping_method: getValue("shippingMethod") || null,
+      p_package_description:getValue("packageDescription"),
+      p_package_category:getValue("packageCategory"),
+      p_number_of_packages:Number(getValue("numberPackages")),
+      p_weight_kg:weight ? Number(weight) : null,
+      p_dimensions:getValue("dimensions") || null,
+      p_shipping_method:getValue("shippingMethod") || null,
 
-      p_sender_confirmation: document.getElementById("senderConfirmation").checked,
-      p_shipping_terms_accepted: document.getElementById("termsAccepted").checked
+      p_dispatch_date:dispatch || null,
+      p_estimated_delivery_date:estimated || null,
+      p_sender_signature:canvas.toDataURL("image/png"),
+      p_special_instructions:getValue("specialInstructions") || null,
+      p_shipment_notes:getValue("shipmentNotes") || null,
+
+      p_sender_confirmation:document.getElementById("senderConfirmation").checked,
+      p_shipping_terms_accepted:document.getElementById("termsAccepted").checked
     };
 
-    const { data, error } = await supabaseClient.rpc(
-      "submit_shipment_enquiry",
-      enquiry
+    const {data,error} = await supabaseClient.rpc(
+      "submit_shipment_enquiry", enquiry
     );
 
     if (error) throw error;
+    if (!data) throw new Error("No tracking number was returned.");
 
-    const trackingNumber = String(data || "");
+    message.className = "message success";
+    message.innerHTML =
+      "Your shipment enquiry has been received.<br>" +
+      "Your tracking number is: <strong>" + escapeHTML(data) +
+      "</strong><br>Please save this number. The company must confirm the shipment dates and arrangements.";
 
-    if (!trackingNumber) {
-      throw new Error("The server did not return a tracking number.");
-    }
-
-    shipmentMessage.className = "status-message success";
-    shipmentMessage.innerHTML =
-      "Your shipment enquiry has been submitted successfully.<br>" +
-      "Your tracking number is: <strong>" +
-      escapeHTML(trackingNumber) +
-      "</strong><br>Please save this number. Your shipment is not confirmed as dispatched.";
-
-    shipmentForm.reset();
+    form.reset();
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    hasSignature = false;
+    signatureStatus.textContent = "Signature required";
     document.getElementById("numberPackages").value = "1";
 
-  } catch (error) {
+  } catch(error) {
     console.error(error);
-    showMessage(shipmentMessage,
-      error.message || "Something went wrong. Please try again.",
-      "error");
+    showMessage(message, error.message || "Unable to submit. Please try again.", "error");
   } finally {
     submitButton.disabled = false;
-    submitButton.textContent = "Submit Shipment Enquiry";
+    submitButton.textContent = "Submit Shipment Form";
   }
 });
 
-trackForm.addEventListener("submit", async function(event) {
+document.getElementById("trackForm").addEventListener("submit", async function(event) {
   event.preventDefault();
+  const result = document.getElementById("trackResult");
 
-  const trackingNumber = getValue("trackCode");
-
-  if (!window.supabase || !window.supabaseClient) {
-    trackResult.innerHTML =
-      '<p class="status-message error">Connection error. Please check config.js.</p>';
+  if (!databaseReady()) {
+    result.textContent = "Database connection error. Please check config.js.";
     return;
   }
 
-  trackResult.innerHTML = "<p>Searching for your shipment...</p>";
+  result.textContent = "Searching for your shipment...";
 
   try {
-    const { data, error } = await supabaseClient.rpc("track_shipment", {
-      p_tracking_number: trackingNumber
+    const {data,error} = await supabaseClient.rpc("track_shipment", {
+      p_tracking_number:getValue("trackCode")
     });
 
     if (error) throw error;
 
-    if (!data || data.length === 0) {
-      trackResult.innerHTML =
-        '<p class="status-message error">No shipment was found with that tracking number. Please check it and try again.</p>';
+    if (!data || !data.length) {
+      result.textContent = "No shipment found. Please check your tracking number.";
       return;
     }
 
-    const shipment = data[0];
-
+    const s = data[0];
     let html = `
-      <div class="track-row"><strong>Tracking number:</strong> ${escapeHTML(shipment.tracking_number)}</div>
-      <div class="track-row"><strong>Shipment status:</strong> ${escapeHTML(shipment.shipment_status || "Pending")}</div>
-      <div class="track-row"><strong>Current location:</strong> ${escapeHTML(shipment.current_location || "Not yet updated")}</div>
-      <div class="track-row"><strong>Dispatch date:</strong> ${escapeHTML(shipment.dispatch_date || "Not yet available")}</div>
-      <div class="track-row"><strong>Estimated delivery:</strong> ${escapeHTML(shipment.estimated_delivery_date || "Not yet available")}</div>
-      <div class="track-row"><strong>Actual delivery:</strong> ${escapeHTML(shipment.actual_delivery_date || "Not yet delivered")}</div>
+      <div class="track-row"><strong>Tracking number:</strong> ${escapeHTML(s.tracking_number)}</div>
+      <div class="track-row"><strong>Shipment status:</strong> ${escapeHTML(s.shipment_status || "Pending")}</div>
+      <div class="track-row"><strong>Current location:</strong> ${escapeHTML(s.current_location || "Not yet updated")}</div>
+      <div class="track-row"><strong>Dispatch date:</strong> ${escapeHTML(s.dispatch_date || "Not yet confirmed")}</div>
+      <div class="track-row"><strong>Estimated delivery:</strong> ${escapeHTML(s.estimated_delivery_date || "Not yet confirmed")}</div>
+      <div class="track-row"><strong>Actual delivery:</strong> ${escapeHTML(s.actual_delivery_date || "Not yet delivered")}</div>
       <div class="track-history"><h3>Shipment History</h3>
     `;
 
-    const updates = data.filter(item => item.update_status || item.update_description);
+    const updates = data.filter(u => u.update_status || u.update_description);
 
-    if (updates.length === 0) {
-      html += "<p>No tracking updates have been added yet.</p>";
-    } else {
-      updates.forEach(function(item) {
-        const date = item.update_time
-          ? new Date(item.update_time).toLocaleString()
-          : "Date unavailable";
-
-        html += `
-          <div class="track-history-item">
-            <strong>${escapeHTML(item.update_status || "Update")}</strong><br>
-            ${escapeHTML(item.update_location || "Location not provided")}<br>
-            ${escapeHTML(item.update_description || "")}<br>
-            <small>${escapeHTML(date)}</small>
-          </div>
-        `;
-      });
-    }
-
-    html += "</div>";
-    trackResult.innerHTML = html;
-
-  } catch (error) {
-    console.error(error);
-    trackResult.innerHTML =
-      '<p class="status-message error">' +
-      escapeHTML(error.message || "Unable to retrieve tracking information.") +
-      "</p>";
-  }
-});
-</script>
-
-</body>
-</html>
+    if (!updates.length) {
+      html += "<p>No tra
