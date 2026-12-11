@@ -853,7 +853,7 @@ async function saveShipment(){
       message("Shipment saved, but its tracking history could not be added: "+updateResult.error.message,"error");
       activeShipment=data;
       hide("editor");
-      await loadShipments();
+      await window.loadShipments();
       showReceipt(data);
       return;
     }
