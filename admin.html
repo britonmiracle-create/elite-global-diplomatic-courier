@@ -542,7 +542,7 @@ async function verifyAdmin(user){
 
   hide("loginPanel");
   show("dashboard");
-  await loadShipments();
+  await window.loadShipments();
 }
 
 async function signOut(){
@@ -860,7 +860,7 @@ async function saveShipment(){
 
     activeShipment=data;
     hide("editor");
-    await loadShipments();
+    await window.loadShipments();
     showReceipt(data);
     message("Shipment saved and receipt generated successfully.");
 
