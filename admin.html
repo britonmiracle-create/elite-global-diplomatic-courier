@@ -879,7 +879,7 @@ th{background:#f5f6f9;color:var(--navy)}
 </script>
 <script>
 (function () {
-    "use strict";
+  "use strict";
 
   const db = window.db || window.supabaseClient;
   const $ = id => document.getElementById(id);
@@ -905,8 +905,13 @@ th{background:#f5f6f9;color:var(--navy)}
 
   function formatDate(value) {
     if (!value) return "Not provided";
-    const date = new Date(value + (String(value).length === 10 ? "T00:00:00" : ""));
+
+    const date = new Date(
+      value + (String(value).length === 10 ? "T00:00:00" : "")
+    );
+
     if (isNaN(date.getTime())) return escapeHTML(value);
+
     return date.toLocaleDateString("en-GB", {
       day: "2-digit",
       month: "short",
@@ -915,9 +920,8 @@ th{background:#f5f6f9;color:var(--navy)}
   }
 
   function money(amount, currency) {
-    const number = Number(amount || 0);
     return escapeHTML(currency || "USD") + " " +
-      number.toLocaleString("en-US", {
+      Number(amount || 0).toLocaleString("en-US", {
         minimumFractionDigits: 2,
         maximumFractionDigits: 2
       });
@@ -930,13 +934,31 @@ th{background:#f5f6f9;color:var(--navy)}
   function showMessage(text, type) {
     const box = $("appMessage");
     if (!box) return;
+
     box.textContent = text;
     box.className = "message " + (type || "success");
   }
 
+  function field(label, value) {
+    return `
+      <div class="cn-field">
+        <span>${label}</span>
+        <strong>${escapeHTML(value || "Not provided")}</strong>
+      </div>
+    `;
+  }
+
+  function section(number, title, content) {
+    return `
+      <section class="cn-section">
+        <h3>${number}. ${title}</h3>
+        <div class="cn-section-body">${content}</div>
+      </section>
+    `;
+  }
+
   window.loadShipments = async function () {
     const tbody = $("shipmentRecords");
-
     if (!tbody) return;
 
     tbody.innerHTML =
@@ -953,10 +975,16 @@ th{background:#f5f6f9;color:var(--navy)}
       const shipments = data || [];
 
       $("totalShipments").textContent = shipments.length;
+
       $("transitShipments").textContent =
-        shipments.filter(s => getStatus(s).toLowerCase().includes("transit")).length;
+        shipments.filter(s =>
+          getStatus(s).toLowerCase().includes("transit")
+        ).length;
+
       $("deliveredShipments").textContent =
-        shipments.filter(s => getStatus(s).toLowerCase() === "delivered").length;
+        shipments.filter(s =>
+          getStatus(s).toLowerCase() === "delivered"
+        ).length;
 
       if (!shipments.length) {
         tbody.innerHTML =
@@ -994,7 +1022,10 @@ th{background:#f5f6f9;color:var(--navy)}
         '<tr><td colspan="6">Could not load shipments: ' +
         escapeHTML(error.message) + '</td></tr>';
 
-      showMessage("Could not load shipment records: " + error.message, "error");
+      showMessage(
+        "Could not load shipment records: " + error.message,
+        "error"
+      );
     }
   };
 
@@ -1024,431 +1055,890 @@ th{background:#f5f6f9;color:var(--navy)}
     currentReceipt = shipment;
 
     const currency = shipment.currency || "USD";
+
     const total = Number(
       shipment.total_amount ??
       shipment.delivery_charges ??
       0
     );
+
     const paid = Number(
       shipment.amount_paid ??
       shipment.total_paid ??
       0
     );
+
     const balance = Number(
       shipment.outstanding_balance ??
       shipment.balance ??
       Math.max(0, total - paid)
     );
 
+    const shippingFee = Number(
+      shipment.shipping_fee ??
+      shipment.delivery_charges ??
+      0
+    );
+
+    const additionalCharges = Number(
+      shipment.additional_charges || 0
+    );
+
+    const senderName =
+      shipment.sender_full_name ||
+      shipment.sender_name ||
+      "Not provided";
+
+    const recipientName =
+      shipment.recipient_full_name ||
+      shipment.recipient_name ||
+      "Not provided";
+
+    const representative =
+      shipment.company_representative_name ||
+      shipment.company_representative ||
+      "Company Representative";
+
     const senderSignature = shipment.sender_signature || "";
+
     const companySignature =
       shipment.company_representative_signature || "";
 
-    const trackingPage = new URL("tracking.html", window.location.href);
+    const trackingNumber = shipment.tracking_number || "";
+
+    const trackingPage = new URL(
+      "tracking.html",
+      window.location.href
+    );
+
     trackingPage.search = "";
     trackingPage.hash = "";
-    trackingPage.searchParams.set("tracking", shipment.tracking_number || "");
+    trackingPage.searchParams.set("tracking", trackingNumber);
 
-    $("receiptArea").innerHTML = `
+    const senderDetails = [
+      field("Full Name", senderName),
+      field("Address", shipment.sender_address),
+      field("Telephone", shipment.sender_phone),
+      field("Email", shipment.sender_email)
+    ].join("");
+
+    const recipientDetails = [
+      field("Full Name", recipientName),
+      field("Address", shipment.recipient_address),
+      field("Telephone", shipment.recipient_phone),
+      field("Email", shipment.recipient_email)
+    ].join("");
+
+    const shipmentDetails = [
+      field("Tracking Number", trackingNumber),
+      field("Receipt Number", shipment.receipt_number),
+      field("Shipment Date", formatDate(
+        shipment.shipment_date || shipment.created_at
+      )),
+      field("Dispatch Date", formatDate(shipment.dispatch_date)),
+      field("Estimated Delivery", formatDate(
+        shipment.expected_delivery_date ||
+        shipment.estimated_delivery_date
+      )),
+      field("Shipment Status", getStatus(shipment))
+    ].join("");
+
+    const serviceDetails = [
+      field("Shipping Method", shipment.shipping_method),
+      field("Package Category", shipment.package_category),
+      field("Payment Method", shipment.payment_method),
+      field("Payment Status", shipment.payment_status || "Unpaid"),
+      field("Authorization Date", formatDate(shipment.authorization_date))
+    ].join("");
+
+    const packageDetails = [
+      field("Number of Packages", shipment.number_of_packages || 1),
+      field("Description",
+        shipment.package_description || shipment.description
+      ),
+      field("Dimensions", shipment.dimensions),
+      field("Total Weight",
+        (shipment.weight_kg ?? shipment.weight ?? "Not provided") +
+        (shipment.weight_kg || shipment.weight ? " kg" : "")
+      )
+    ].join("");
+<script>
+(function () {
+  "use strict";
+
+  const db = window.db || window.supabaseClient;
+  const $ = id => document.getElementById(id);
+
+  if (!db) {
+    console.error("Supabase connection unavailable.");
+    return;
+  }
+
+  let currentReceipt = null;
+
+  function escapeHTML(value) {
+    return String(value ?? "").replace(/[&<>"']/g, function (char) {
+      return {
+        "&": "&amp;",
+        "<": "&lt;",
+        ">": "&gt;",
+        '"': "&quot;",
+        "'": "&#039;"
+      }[char];
+    });
+  }
+
+  function formatDate(value) {
+    if (!value) return "Not provided";
+
+    const date = new Date(
+      value + (String(value).length === 10 ? "T00:00:00" : "")
+    );
+
+    if (isNaN(date.getTime())) return escapeHTML(value);
+
+    return date.toLocaleDateString("en-GB", {
+      day: "2-digit",
+      month: "short",
+      year: "numeric"
+    });
+  }
+
+  function money(amount, currency) {
+    return escapeHTML(currency || "USD") + " " +
+      Number(amount || 0).toLocaleString("en-US", {
+        minimumFractionDigits: 2,
+        maximumFractionDigits: 2
+      });
+  }
+
+  function getStatus(shipment) {
+    return shipment.shipment_status || "Pending";
+  }
+
+  function showMessage(text, type) {
+    const box = $("appMessage");
+    if (!box) return;
+
+    box.textContent = text;
+    box.className = "message " + (type || "success");
+  }
+
+  function field(label, value) {
+    return `
+      <div class="cn-field">
+        <span>${label}</span>
+        <strong>${escapeHTML(value || "Not provided")}</strong>
+      </div>
+    `;
+  }
+
+  function section(number, title, content) {
+    return `
+      <section class="cn-section">
+        <h3>${number}. ${title}</h3>
+        <div class="cn-section-body">${content}</div>
+      </section>
+    `;
+  }
+
+  window.loadShipments = async function () {
+    const tbody = $("shipmentRecords");
+    if (!tbody) return;
+
+    tbody.innerHTML =
+      '<tr><td colspan="6">Loading shipment records...</td></tr>';
+
+    try {
+      const { data, error } = await db
+        .from("shipments")
+        .select("*")
+        .order("created_at", { ascending: false });
+
+      if (error) throw error;
+
+      const shipments = data || [];
+
+      $("totalShipments").textContent = shipments.length;
+
+      $("transitShipments").textContent =
+        shipments.filter(s =>
+          getStatus(s).toLowerCase().includes("transit")
+        ).length;
+
+      $("deliveredShipments").textContent =
+        shipments.filter(s =>
+          getStatus(s).toLowerCase() === "delivered"
+        ).length;
+
+      if (!shipments.length) {
+        tbody.innerHTML =
+          '<tr><td colspan="6">No shipment records found.</td></tr>';
+        return;
+      }
+
+      tbody.innerHTML = shipments.map(function (shipment) {
+        return `
+          <tr>
+            <td>${escapeHTML(shipment.tracking_number)}</td>
+            <td>${escapeHTML(shipment.sender_name)}</td>
+            <td>${escapeHTML(shipment.recipient_name)}</td>
+            <td>${escapeHTML(shipment.destination)}</td>
+            <td><span class="status">${escapeHTML(getStatus(shipment))}</span></td>
+            <td>
+              <button class="btn btn-light view-shipment"
+                type="button"
+                data-id="${escapeHTML(shipment.id)}">
+                View Receipt
+              </button>
+            </td>
+          </tr>
+        `;
+      }).join("");
+
+      tbody.querySelectorAll(".view-shipment").forEach(function (button) {
+        button.addEventListener("click", function () {
+          window.viewShipment(this.dataset.id);
+        });
+      });
+
+    } catch (error) {
+      tbody.innerHTML =
+        '<tr><td colspan="6">Could not load shipments: ' +
+        escapeHTML(error.message) + '</td></tr>';
+
+      showMessage(
+        "Could not load shipment records: " + error.message,
+        "error"
+      );
+    }
+  };
+
+  window.viewShipment = async function (id) {
+    try {
+      const { data, error } = await db
+        .from("shipments")
+        .select("*")
+        .eq("id", id)
+        .single();
+
+      if (error) throw error;
+
+      window.showReceipt(data);
+
+    } catch (error) {
+      showMessage("Could not open shipment: " + error.message, "error");
+    }
+  };
+
+  window.showReceipt = function (shipment) {
+    if (!shipment) {
+      showMessage("Shipment information is missing.", "error");
+      return;
+    }
+
+    currentReceipt = shipment;
+
+    const currency = shipment.currency || "USD";
+
+    const total = Number(
+      shipment.total_amount ??
+      shipment.delivery_charges ??
+      0
+    );
+
+    const paid = Number(
+      shipment.amount_paid ??
+      shipment.total_paid ??
+      0
+    );
+
+    const balance = Number(
+      shipment.outstanding_balance ??
+      shipment.balance ??
+      Math.max(0, total - paid)
+    );
+
+    const shippingFee = Number(
+      shipment.shipping_fee ??
+      shipment.delivery_charges ??
+      0
+    );
+
+    const additionalCharges = Number(
+      shipment.additional_charges || 0
+    );
+
+    const senderName =
+      shipment.sender_full_name ||
+      shipment.sender_name ||
+      "Not provided";
+
+    const recipientName =
+      shipment.recipient_full_name ||
+      shipment.recipient_name ||
+      "Not provided";
+
+    const representative =
+      shipment.company_representative_name ||
+      shipment.company_representative ||
+      "Company Representative";
+
+    const senderSignature = shipment.sender_signature || "";
+
+    const companySignature =
+      shipment.company_representative_signature || "";
+
+    const trackingNumber = shipment.tracking_number || "";
+
+    const trackingPage = new URL(
+      "tracking.html",
+      window.location.href
+    );
+
+    trackingPage.search = "";
+    trackingPage.hash = "";
+    trackingPage.searchParams.set("tracking", trackingNumber);
+
+    const senderDetails = [
+      field("Full Name", senderName),
+      field("Address", shipment.sender_address),
+      field("Telephone", shipment.sender_phone),
+      field("Email", shipment.sender_email)
+    ].join("");
+
+    const recipientDetails = [
+      field("Full Name", recipientName),
+      field("Address", shipment.recipient_address),
+      field("Telephone", shipment.recipient_phone),
+      field("Email", shipment.recipient_email)
+    ].join("");
+
+    const shipmentDetails = [
+      field("Tracking Number", trackingNumber),
+      field("Receipt Number", shipment.receipt_number),
+      field("Shipment Date", formatDate(
+        shipment.shipment_date || shipment.created_at
+      )),
+      field("Dispatch Date", formatDate(shipment.dispatch_date)),
+      field("Estimated Delivery", formatDate(
+        shipment.expected_delivery_date ||
+        shipment.estimated_delivery_date
+      )),
+      field("Shipment Status", getStatus(shipment))
+    ].join("");
+
+    const serviceDetails = [
+      field("Shipping Method", shipment.shipping_method),
+      field("Package Category", shipment.package_category),
+      field("Payment Method", shipment.payment_method),
+      field("Payment Status", shipment.payment_status || "Unpaid"),
+      field("Authorization Date", formatDate(shipment.authorization_date))
+    ].join("");
+
+    const packageDetails = [
+      field("Number of Packages", shipment.number_of_packages || 1),
+      field("Description",
+        shipment.package_description || shipment.description
+      ),
+      field("Dimensions", shipment.dimensions),
+      field("Total Weight",
+        (shipment.weight_kg ?? shipment.weight ?? "Not provided") +
+        (shipment.weight_kg || shipment.weight ? " kg" : "")
+      )
+    ].join("");
+$("receiptArea").innerHTML = `
       <style>
-        .premium-receipt {
-          background:#fbf9f3;
-          color:#202b3d;
-          border:2px solid #c5a45e;
-          padding:22px;
-          max-width:850px;
-          margin:auto;
-          font-family:Arial,sans-serif;
+        .cn-receipt {
+          --navy:#102b55;
+          --gold:#c6a14d;
+          --ink:#172337;
+          width:100%;
+          max-width:1100px;
+          margin:0 auto;
+          padding:20px;
+          background:#fff;
+          color:var(--ink);
+          border:3px solid var(--gold);
+          font-family:Arial,Helvetica,sans-serif;
+          box-sizing:border-box;
         }
-        .receipt-head {
+
+        .cn-receipt * { box-sizing:border-box; }
+
+        .cn-header {
           display:grid;
-          grid-template-columns:100px 1fr 105px;
-          gap:12px;
+          grid-template-columns:25% 48% 27%;
           align-items:center;
-          border-bottom:3px solid #c5a45e;
-          padding-bottom:17px;
+          gap:8px;
+          padding-bottom:12px;
+          border-bottom:3px solid var(--gold);
         }
-        .receipt-logo {
-          width:90px;
-          height:90px;
+
+        .cn-logo {
+          display:block;
+          width:100%;
+          max-width:210px;
+          height:105px;
           object-fit:contain;
+          margin:auto;
         }
-        .receipt-company {
+
+        .cn-brand {
           text-align:center;
-          color:#101f3b;
+          color:var(--navy);
         }
-        .receipt-company h2 {
-          font-size:19px;
+
+        .cn-brand h2 {
+          font-family:Georgia,serif;
+          font-size:25px;
+          line-height:1.15;
           margin:0 0 7px;
         }
-        .receipt-company p {
-          font-size:11px;
-          margin:4px 0;
-        }
-        .receipt-qr {
-          width:100px;
-          min-height:100px;
-          display:flex;
-          align-items:center;
-          justify-content:center;
-          overflow:hidden;
-        }
-        .receipt-title {
-          text-align:center;
-          color:#101f3b;
-          margin:20px 0;
-          letter-spacing:2px;
-        }
-        .receipt-number {
-          text-align:center;
-          color:#9b7935;
+
+        .cn-brand p { margin:4px 0; font-size:11px; }
+
+        .cn-tagline {
+          color:#94712b;
           font-weight:bold;
-          margin-bottom:15px;
+          font-size:12px!important;
         }
-        .receipt-tracking {
-          background:#101f3b;
-          color:white;
-          padding:15px;
-          text-align:center;
-          margin-bottom:18px;
-          border-radius:5px;
-        }
-        .receipt-tracking strong {
-          display:block;
-          font-size:20px;
-          letter-spacing:1px;
-          margin-top:6px;
-        }
-        .receipt-section {
-          margin:17px 0;
-          border:1px solid #dfd5bd;
-          background:#fff;
-          padding:13px;
-        }
-        .receipt-section h3 {
-          margin:0 0 12px;
-          padding-bottom:8px;
-          border-bottom:1px solid #e8dfcd;
-          color:#101f3b;
-          font-size:14px;
-        }
-        .receipt-grid {
+
+        .cn-codes {
           display:grid;
-          grid-template-columns:1fr 1fr;
-          gap:10px 18px;
+          grid-template-columns:1fr 75px;
+          align-items:center;
+          gap:5px;
+          text-align:center;
+          min-width:0;
         }
-        .receipt-item small {
+
+        .cn-barcode svg { width:100%; max-width:230px; height:55px; }
+
+        .cn-barcode strong {
           display:block;
-          color:#778092;
-          font-size:10px;
-          margin-bottom:4px;
-        }
-        .receipt-item strong {
-          font-size:12px;
+          font-size:9px;
           overflow-wrap:anywhere;
         }
-        .receipt-description {
-          white-space:pre-wrap;
-          font-size:12px;
-        }
-        .receipt-total {
-          background:#101f3b;
-          color:white;
-          padding:14px;
-          border-radius:5px;
-        }
-        .receipt-total div {
+
+        .cn-qr {
+          width:72px;
+          height:72px;
           display:flex;
-          justify-content:space-between;
-          padding:5px 0;
-          gap:10px;
+          justify-content:center;
+          align-items:center;
+          overflow:hidden;
         }
-        .receipt-total .grand {
-          color:#e3c77f;
-          font-size:17px;
-          border-top:1px solid #71809a;
-          padding-top:10px;
-          margin-top:6px;
+
+        .cn-qr img, .cn-qr canvas {
+          max-width:100%;
+          max-height:100%;
         }
-        .receipt-signatures {
+
+        .cn-company-line {
+          display:flex;
+          justify-content:center;
+          flex-wrap:wrap;
+          gap:8px 20px;
+          padding:9px 0;
+          border-bottom:1px solid var(--gold);
+          font-size:10px;
+          text-align:center;
+        }
+
+        .cn-topbar {
+          display:grid;
+          grid-template-columns:1fr 1.3fr 1fr;
+          gap:8px;
+          background:var(--navy);
+          color:#fff;
+          border:1px solid var(--gold);
+          padding:9px;
+          margin:12px 0;
+          font-size:10px;
+          font-weight:bold;
+          text-align:center;
+        }
+
+        .cn-main-title {
+          text-align:center;
+          color:var(--navy);
+          letter-spacing:3px;
+          font-size:23px;
+          margin:12px 0;
+          font-weight:900;
+        }
+
+        .cn-section {
+          border:1px solid var(--gold);
+          overflow:hidden;
+          min-width:0;
+          background:#fff;
+        }
+
+        .cn-section h3 {
+          background:var(--navy);
+          color:#fff;
+          margin:0;
+          padding:7px 9px;
+          font-size:11px;
+        }
+
+        .cn-section-body { padding:8px; }
+
+        .cn-field {
+          display:grid;
+          grid-template-columns:39% 61%;
+          min-width:0;
+          border-bottom:1px solid #d8dee6;
+          font-size:10px;
+          min-height:27px;
+        }
+
+        .cn-field:last-child { border-bottom:0; }
+
+        .cn-field span, .cn-field strong {
+          padding:6px 5px;
+          overflow-wrap:anywhere;
+        }
+
+        .cn-field span { font-weight:bold; }
+
+        .cn-field strong {
+          font-weight:500;
+          border-left:1px solid #d8dee6;
+        }
+
+        .cn-two {
           display:grid;
           grid-template-columns:1fr 1fr;
-          gap:18px;
+          gap:12px;
+          margin:12px 0;
         }
-        .receipt-signature {
-          border:1px solid #dfd5bd;
-          padding:10px;
-          min-height:130px;
-          background:white;
+
+        .cn-three {
+          display:grid;
+          grid-template-columns:1fr 1fr 1fr;
+          gap:12px;
+          margin:12px 0;
         }
-        .receipt-signature img {
+
+        .cn-lower {
+          display:grid;
+          grid-template-columns:1.1fr 1fr 1.1fr;
+          gap:12px;
+          margin:12px 0;
+        }
+
+        .cn-payment .cn-field { grid-template-columns:58% 42%; }
+
+        .cn-grand {
+          background:#fff0bd;
+          font-weight:bold;
+        }
+
+        .cn-balance {
+          background:#fff0f0;
+          color:#a32626;
+          font-weight:bold;
+        }
+
+        .cn-notes {
+          min-height:105px;
+          white-space:pre-wrap;
+          overflow-wrap:anywhere;
+          font-size:10px;
+          line-height:1.5;
+          padding:8px;
+        }
+
+        .cn-route {
+          text-align:center;
+          padding:10px 5px;
+          font-size:11px;
+          line-height:1.7;
+        }
+
+        .cn-route-line {
+          font-size:21px;
+          color:var(--navy);
+          letter-spacing:5px;
+          padding-top:8px;
+        }
+
+        .cn-authorization {
+          display:grid;
+          grid-template-columns:1fr 1fr;
+          gap:12px;
+          margin:12px 0;
+        }
+
+        .cn-sign-box {
+          border:1px solid var(--gold);
+          padding:9px;
+          min-width:0;
+          background:#fff;
+        }
+
+        .cn-sign-box h3 {
+          margin:-9px -9px 8px;
+          padding:8px;
+          background:var(--navy);
+          color:white;
+          font-size:11px;
+        }
+
+        .cn-sign-box p {
+          font-size:10px;
+          line-height:1.5;
+        }
+
+        .cn-sign-image {
+          height:55px;
           width:100%;
-          height:75px;
           object-fit:contain;
           display:block;
+          margin:3px 0;
         }
-        .receipt-signature strong {
-          display:block;
-          border-top:1px solid #b9b9b9;
-          padding-top:7px;
-          font-size:11px;
+
+        .cn-sign-line {
+          border-top:1px solid #777;
+          padding-top:5px;
+          font-size:10px;
+          font-weight:bold;
         }
-        .receipt-barcode {
+
+        .cn-stamp {
           text-align:center;
-          margin:20px auto;
+          color:var(--navy);
+          font-family:Georgia,serif;
+          font-size:12px;
+          font-weight:bold;
+          padding:8px;
         }
-        .receipt-barcode svg {
-          max-width:100%;
-        }
-        .receipt-footer {
-          border-top:2px solid #c5a45e;
+
+        .cn-footer {
+          margin-top:12px;
+          background:var(--navy);
+          color:#fff;
           text-align:center;
-          padding-top:13px;
-          color:#101f3b;
-          font-size:11px;
+          padding:10px;
+          border-top:3px solid var(--gold);
+          font-size:10px;
+          letter-spacing:1px;
           line-height:1.6;
         }
-        @media(max-width:550px) {
-          .premium-receipt{padding:10px}
-          .receipt-head{grid-template-columns:65px 1fr 75px;gap:5px}
-          .receipt-logo{width:60px;height:60px}
-          .receipt-company h2{font-size:13px}
-          .receipt-company p{font-size:9px}
-          .receipt-qr{width:70px;min-height:70px}
-          .receipt-grid{grid-template-columns:1fr 1fr}
-          .receipt-signatures{grid-template-columns:1fr}
-          .receipt-tracking strong{font-size:15px}
-        }
-        @media print {
-          body * {visibility:hidden!important}
-          #receiptArea,#receiptArea * {visibility:visible!important}
-          #receiptArea {
-            position:absolute;
-            left:0;
-            top:0;
-            width:100%;
-            padding:0;
-            margin:0;
+
+        .cn-footer strong { color:#f2d78f; }
+
+        @media(max-width:650px) {
+          .cn-receipt { padding:9px; }
+
+          .cn-header { grid-template-columns:1fr 1.5fr; }
+
+          .cn-logo { height:75px; }
+
+          .cn-brand h2 { font-size:16px; }
+
+          .cn-codes {
+            grid-column:1/-1;
+            grid-template-columns:1fr 75px;
           }
-          .premium-receipt {
-            border:1px solid #c5a45e;
+
+          .cn-two, .cn-three, .cn-lower,
+          .cn-authorization {
+            grid-template-columns:1fr;
+          }
+
+          .cn-topbar { grid-template-columns:1fr; }
+
+          .cn-main-title { font-size:18px; }
+        }
+
+        @media print {
+          @page { size:A4 landscape; margin:7mm; }
+
+          body * { visibility:hidden!important; }
+
+          #receiptArea, #receiptArea * {
+            visibility:visible!important;
+          }
+
+          #receiptArea {
+            position:absolute!important;
+            left:0!important;
+            top:0!important;
+            width:100%!important;
+            margin:0!important;
+            padding:0!important;
+          }
+
+          #receiptPanel button { display:none!important; }
+
+          .cn-receipt {
             max-width:none;
+            width:100%;
+            margin:0;
+            padding:10px;
             print-color-adjust:exact;
             -webkit-print-color-adjust:exact;
           }
-          #receiptPanel button {display:none!important}
-          @page {size:A4;margin:12mm}
         }
       </style>
 
-      <div class="premium-receipt">
-        <div class="receipt-head">
-          <img class="receipt-logo"
-            src="21B00E08-9EE0-49AB-80D2-B20232825DC9.png"
-            alt="Company Logo">
-          <div class="receipt-company">
-            <h2>ELITE GLOBAL COURIERS & LOGISTICS</h2>
+      <div class="cn-receipt">
+
+        <div class="cn-header">
+          <div class="cn-logo-wrap">
+            <img class="cn-logo"
+              src="21B00E08-9EE0-49AB-80D2-B20232825DC9.png"
+              alt="Company Logo">
+          </div>
+
+          <div class="cn-brand">
+            <h2>ELITE GLOBAL<br>COURIERS & LOGISTICS</h2>
+            <p class="cn-tagline">OFFICIAL SHIPMENT RECEIPT / CONSIGNMENT NOTE</p>
             <p>CONNECTING THE WORLD</p>
             <p>${escapeHTML("jasonrobertson0822@gmail.com")}</p>
-            <p>OFFICIAL SHIPMENT RECEIPT</p>
           </div>
-          <div id="receiptQR" class="receipt-qr"></div>
-        </div>
 
-        <h2 class="receipt-title">SHIPMENT RECEIPT</h2>
-        <div class="receipt-number">
-          RECEIPT NO: ${escapeHTML(shipment.receipt_number || "Not assigned")}
-        </div>
-
-        <div class="receipt-tracking">
-          TRACKING NUMBER
-          <strong>${escapeHTML(shipment.tracking_number || "Not assigned")}</strong>
-        </div>
-
-        <div class="receipt-section">
-          <h3>SHIPMENT INFORMATION</h3>
-          <div class="receipt-grid">
-            <div class="receipt-item">
-              <small>Shipment Date</small>
-              <strong>${formatDate(shipment.shipment_date || shipment.created_at)}</strong>
+          <div class="cn-codes">
+            <div class="cn-barcode">
+              <svg id="receiptBarcode"></svg>
+              <strong>TRACKING NUMBER<br>${escapeHTML(trackingNumber)}</strong>
             </div>
-            <div class="receipt-item">
-              <small>Expected Delivery</small>
-              <strong>${formatDate(shipment.expected_delivery_date || shipment.estimated_delivery_date)}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Shipping Method</small>
-              <strong>${escapeHTML(shipment.shipping_method || "Not provided")}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Shipment Status</small>
-              <strong>${escapeHTML(shipment.shipment_status || "Pending")}</strong>
-            </div>
+            <div id="receiptQR" class="cn-qr"></div>
           </div>
         </div>
 
-        <div class="receipt-section">
-          <h3>SENDER INFORMATION</h3>
-          <div class="receipt-grid">
-            <div class="receipt-item">
-              <small>Full Name</small>
-              <strong>${escapeHTML(shipment.sender_full_name || shipment.sender_name)}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Email</small>
-              <strong>${escapeHTML(shipment.sender_email || "Not provided")}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Phone</small>
-              <strong>${escapeHTML(shipment.sender_phone || "Not provided")}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Country</small>
-              <strong>${escapeHTML(shipment.sender_country || "Not provided")}</strong>
-            </div>
-            <div class="receipt-item full">
-              <small>Address</small>
-              <strong>${escapeHTML(shipment.sender_address || "Not provided")}</strong>
-            </div>
-          </div>
+        <div class="cn-company-line">
+          <strong>ELITE GLOBAL COURIERS & LOGISTICS</strong>
+          <span>OFFICIAL SHIPMENT DOCUMENT</span>
+          <span>EMAIL: ${escapeHTML("jasonrobertson0822@gmail.com")}</span>
         </div>
 
-        <div class="receipt-section">
-          <h3>RECIPIENT INFORMATION</h3>
-          <div class="receipt-grid">
-            <div class="receipt-item">
-              <small>Full Name</small>
-              <strong>${escapeHTML(shipment.recipient_full_name || shipment.recipient_name)}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Email</small>
-              <strong>${escapeHTML(shipment.recipient_email || "Not provided")}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Phone</small>
-              <strong>${escapeHTML(shipment.recipient_phone || "Not provided")}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Destination Country</small>
-              <strong>${escapeHTML(shipment.destination_country || shipment.destination)}</strong>
-            </div>
-            <div class="receipt-item full">
-              <small>Address</small>
-              <strong>${escapeHTML(shipment.recipient_address || "Not provided")}</strong>
-            </div>
-          </div>
+        <div class="cn-topbar">
+          <span>RECEIPT NO: ${escapeHTML(shipment.receipt_number || "Not assigned")}</span>
+          <span>TRACKING NO: ${escapeHTML(trackingNumber || "Not assigned")}</span>
+          <span>DATE: ${formatDate(shipment.receipt_date || shipment.created_at)}</span>
         </div>
 
-        <div class="receipt-section">
-          <h3>PACKAGE DETAILS</h3>
-          <div class="receipt-grid">
-            <div class="receipt-item">
-              <small>Package Category</small>
-              <strong>${escapeHTML(shipment.package_category || "Not provided")}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Number of Packages</small>
-              <strong>${escapeHTML(shipment.number_of_packages || 1)}</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Weight</small>
-              <strong>${escapeHTML(shipment.weight_kg ?? shipment.weight ?? 0)} KG</strong>
-            </div>
-            <div class="receipt-item">
-              <small>Dimensions</small>
-              <strong>${escapeHTML(shipment.dimensions || "Not provided")}</strong>
-            </div>
-            <div class="receipt-item full">
-              <small>Package Description</small>
-              <div class="receipt-description">${escapeHTML(shipment.package_description || shipment.description || "Not provided")}</div>
-            </div>
-            <div class="receipt-item full">
-              <small>Special Instructions</small>
-              <div class="receipt-description">${escapeHTML(shipment.special_instructions || "None")}</div>
-            </div>
-          </div>
+        <h2 class="cn-main-title">SHIPMENT CONSIGNMENT NOTE</h2>
+
+        <div class="cn-two">
+          ${section("1", "SENDER DETAILS (FROM)", senderDetails)}
+          ${section("2", "RECEIVER DETAILS (TO)", recipientDetails)}
         </div>
 
-        <div class="receipt-section">
-          <h3>PAYMENT SUMMARY</h3>
-          <div class="receipt-total">
-            <div>
-              <span>Shipping Fee</span>
-              <strong>${money(shipment.shipping_fee ?? shipment.delivery_charges, currency)}</strong>
-            </div>
-            <div>
-              <span>Additional Charges</span>
-              <strong>${money(shipment.additional_charges, currency)}</strong>
-            </div>
-            <div class="grand">
-              <span>Total Amount</span>
-              <strong>${money(total, currency)}</strong>
-            </div>
-            <div>
-              <span>Amount Paid</span>
-              <strong>${money(paid, currency)}</strong>
-            </div>
-            <div>
-              <span>Outstanding Balance</span>
-              <strong>${money(balance, currency)}</strong>
-            </div>
-          </div>
-          <p><strong>Payment Status:</strong>
-            ${escapeHTML(shipment.payment_status || "Unpaid")}
-          </p>
-          <p><strong>Payment Method:</strong>
-            ${escapeHTML(shipment.payment_method || "Not provided")}
-          </p>
+        <div class="cn-three">
+          ${section("3", "SHIPMENT INFORMATION", shipmentDetails)}
+          ${section("4", "SERVICE DETAILS", serviceDetails)}
+          ${section("5", "PACKAGE DETAILS", packageDetails)}
         </div>
 
-        <div class="receipt-section">
-          <h3>AUTHORIZATION AND SIGNATURES</h3>
-          <div class="receipt-signatures">
-            <div class="receipt-signature">
-              ${senderSignature
-                ? `<img src="${escapeHTML(senderSignature)}" alt="Sender Signature">`
-                : "<p>Signature not provided</p>"}
-              <strong>Sender Signature</strong>
-              <small>${escapeHTML(shipment.sender_full_name || shipment.sender_name)}</small>
+        <div class="cn-lower">
+          <section class="cn-section cn-payment">
+            <h3>6. PAYMENT DETAILS</h3>
+            <div class="cn-section-body">
+              <div class="cn-field">
+                <span>Currency</span>
+                <strong>${escapeHTML(currency)}</strong>
+              </div>
+              <div class="cn-field">
+                <span>Shipping Fee</span>
+                <strong>${money(shippingFee, currency)}</strong>
+              </div>
+              <div class="cn-field">
+                <span>Additional Charges</span>
+                <strong>${money(additionalCharges, currency)}</strong>
+              </div>
+              <div class="cn-field cn-grand">
+                <span>Total Amount</span>
+                <strong>${money(total, currency)}</strong>
+              </div>
+              <div class="cn-field">
+                <span>Amount Paid</span>
+                <strong>${money(paid, currency)}</strong>
+              </div>
+              <div class="cn-field cn-balance">
+                <span>Outstanding Balance</span>
+                <strong>${money(balance, currency)}</strong>
+              </div>
             </div>
-            <div class="receipt-signature">
-              ${companySignature
-                ? `<img src="${escapeHTML(companySignature)}" alt="Representative Signature">`
-                : "<p>Signature not provided</p>"}
-              <strong>Company Representative Signature</strong>
-              <small>${escapeHTML(shipment.company_representative_name || shipment.company_representative || "Representative")}</small>
+          </section>
+
+          <section class="cn-section">
+            <h3>7. SPECIAL INSTRUCTIONS / REMARKS</h3>
+            <div class="cn-notes">${escapeHTML(
+              shipment.special_instructions ||
+              shipment.shipment_notes ||
+              "No special instructions provided."
+            )}</div>
+          </section>
+
+          <section class="cn-section">
+            <h3>8. SHIPMENT ROUTE</h3>
+            <div class="cn-route">
+              <strong>FROM:</strong><br>
+              ${escapeHTML(shipment.sender_country || "Not provided")}
+              <br><br>
+              <strong>TO:</strong><br>
+              ${escapeHTML(shipment.destination_country || shipment.destination || "Not provided")}
+              <div class="cn-route-line">● ───── ✈️ ───── ●</div>
             </div>
-          </div>
-          <p><strong>Authorized By:</strong>
-            ${escapeHTML(shipment.authorized_by || "Administrator")}
-          </p>
-          <p><strong>Authorization Date:</strong>
-            ${formatDate(shipment.authorization_date)}
-          </p>
+          </section>
         </div>
 
-        <div class="receipt-barcode">
-          <svg id="receiptBarcode"></svg>
-          <p><small>${escapeHTML(shipment.tracking_number || "")}</small></p>
+        <div class="cn-authorization">
+          <section class="cn-sign-box">
+            <h3>9. SENDER AUTHORIZATION & SIGNATURE</h3>
+            <p>
+              I confirm that the shipment information provided above is
+              correct and agree to the applicable shipment terms.
+            </p>
+            ${senderSignature
+              ? `<img class="cn-sign-image" src="${escapeHTML(senderSignature)}" alt="Sender signature">`
+              : '<div class="cn-sign-image"></div>'}
+            <div class="cn-sign-line">Sender: ${escapeHTML(senderName)}</div>
+            <p><strong>Date:</strong> ${formatDate(shipment.sender_signed_at || shipment.authorization_date)}</p>
+          </section>
+
+          <section class="cn-sign-box">
+            <h3>FOR ELITE GLOBAL COURIERS & LOGISTICS</h3>
+            <p><strong>Company Representative:</strong> ${escapeHTML(representative)}</p>
+            ${companySignature
+              ? `<img class="cn-sign-image" src="${escapeHTML(companySignature)}" alt="Company signature">`
+              : '<div class="cn-sign-image"></div>'}
+            <div class="cn-sign-line">Authorized Company Representative</div>
+            <p><strong>Authorization Date:</strong> ${formatDate(shipment.authorization_date)}</p>
+          </section>
         </div>
 
-        <div class="receipt-footer">
-          <strong>ELITE GLOBAL COURIERS & LOGISTICS</strong><br>
-          Thank you for choosing our services.<br>
-          Keep this receipt for your shipment records and tracking reference.<br>
-          ${escapeHTML("jasonrobertson0822@gmail.com")}
+        <div class="cn-stamp">
+          ELITE GLOBAL COURIERS & LOGISTICS
+          <br>
+          OFFICIAL SHIPMENT DOCUMENT
         </div>
+
+        <div class="cn-footer">
+          <strong>FAST | SECURE | RELIABLE | WORLDWIDE DELIVERY</strong>
+          <br>
+          Thank you for choosing Elite Global Couriers & Logistics.
+          <br>
+          Keep this receipt for your shipment records and tracking reference.
+        </div>
+
       </div>
     `;
 
     const qrBox = $("receiptQR");
 
-    if (window.QRCode && shipment.tracking_number) {
+    if (window.QRCode && trackingNumber) {
       new QRCode(qrBox, {
         text: trackingPage.href,
-        width: 95,
-        height: 95,
-        colorDark: "#101f3b",
+        width: 72,
+        height: 72,
+        colorDark: "#102b55",
         colorLight: "#ffffff",
         correctLevel: QRCode.CorrectLevel.H
       });
@@ -1456,14 +1946,14 @@ th{background:#f5f6f9;color:var(--navy)}
       qrBox.textContent = "QR unavailable";
     }
 
-    if (window.JsBarcode && shipment.tracking_number) {
+    if (window.JsBarcode && trackingNumber) {
       try {
-        JsBarcode("#receiptBarcode", shipment.tracking_number, {
+        JsBarcode("#receiptBarcode", trackingNumber, {
           format: "CODE128",
-          width: 1.6,
+          width: 1.5,
           height: 48,
           displayValue: false,
-          margin: 5
+          margin: 2
         });
       } catch (error) {
         console.warn("Barcode could not be generated.", error);
@@ -1471,6 +1961,7 @@ th{background:#f5f6f9;color:var(--navy)}
     }
 
     $("receiptPanel").classList.remove("hidden");
+
     $("receiptPanel").scrollIntoView({
       behavior: "smooth",
       block: "start"
@@ -1482,6 +1973,7 @@ th{background:#f5f6f9;color:var(--navy)}
       showMessage("Open a shipment receipt before printing.", "error");
       return;
     }
+
     window.print();
   };
 
@@ -1489,8 +1981,15 @@ th{background:#f5f6f9;color:var(--navy)}
     $("receiptPanel").classList.add("hidden");
   };
 
-  $("printReceiptButton").addEventListener("click", window.printReceipt);
-  $("closeReceiptButton").addEventListener("click", window.closeReceipt);
+  $("printReceiptButton").addEventListener(
+    "click",
+    window.printReceipt
+  );
+
+  $("closeReceiptButton").addEventListener(
+    "click",
+    window.closeReceipt
+  );
 
 })();
 </script>
