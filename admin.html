@@ -663,7 +663,7 @@ th{background:#f5f6f9;color:var(--navy)}
     $("adminWelcome").textContent = "Signed in as " + (user.email || "Administrator");
 
     if (window.loadShipments) {
-      await window.loadShipments();
+      await window.loadShipments();Shipment loader is not ready
     } else {
       message("Shipment loader is not ready. Please check Part 3.", "error");
     }
